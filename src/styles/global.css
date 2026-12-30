@@ -421,6 +421,10 @@ button {
   margin-top: 1rem;
 }
 
+.engagements .index-list {
+  margin-top: 2.25rem;
+}
+
 /* Dedicated contact page layout */
 .contact-page {
   background: var(--white);
