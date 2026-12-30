@@ -400,11 +400,29 @@ button {
 
 /* Industry summary grid on home */
 .sectors-band {
+  position: relative;
+  overflow: hidden;
   background: var(--ice);
   padding: clamp(4.5rem, 8.5vw, 7rem) 0;
 }
 
+.sectors-bg-ribbon {
+  position: absolute;
+  inset: -12% 0;
+  width: 100%;
+  height: 124%;
+  pointer-events: none;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.sectors-river-draw {
+  transition: stroke-dashoffset 0.25s var(--ease);
+}
+
 .sectors-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1fr 1.2fr;
   gap: 3.5rem;
@@ -442,14 +460,60 @@ button {
   display: block;
 }
 
+/* Mobile-only "Learn more" disclosure (desktop stays fully expanded and unchanged) */
+.mobile-more summary {
+  display: none;
+  list-style: none;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.mobile-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-more summary::before {
+  content: "+";
+  display: inline-block;
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform 0.25s var(--ease);
+}
+
+.mobile-more[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.mobile-more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
 @media (max-width: 640px) {
+  .mobile-more summary {
+    display: inline-flex;
+    min-height: 44px;
+    padding: 0.35rem 0;
+  }
+
+  .mobile-more-body {
+    gap: 0.85rem;
+    padding-top: 0.35rem;
+  }
+
   .archive-gallery {
     padding: 0 0 3.5rem;
   }
 
   .gallery-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
   }
 }
 
@@ -620,7 +684,11 @@ button {
 .showcase-band {
   background: var(--harbor);
   color: var(--light);
-  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+  padding: clamp(4.5rem, 9vw, 7.5rem) 0 clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.showcase-band + .contact {
+  padding-top: clamp(2.5rem, 5vw, 3.75rem);
 }
 
 .showcase-stack {
@@ -1063,7 +1131,7 @@ html.intro-complete .intro-hero-layer {
    ========================================================= */
 .intro {
   background: var(--white);
-  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+  padding: clamp(4.5rem, 9vw, 7.5rem) 0 clamp(2.5rem, 5vw, 3.75rem);
 }
 
 .intro-grid {
@@ -1085,6 +1153,157 @@ html.intro-complete .intro-hero-layer {
 /* =========================================================
    Winding 6-Step Process (Deep Harbor Navy)
    ========================================================= */
+/* Animated borderless photo strip on homepage (between Intro and Six Steps) */
+.photo-strip {
+  background: var(--white);
+  padding: 0 0 clamp(4rem, 8vw, 6.25rem);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.photo-strip-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: photo-strip-scroll 52s linear infinite;
+}
+
+.photo-strip-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.photo-strip-item {
+  flex: 0 0 auto;
+  width: clamp(220px, 24vw, 340px);
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--harbor);
+}
+
+.photo-strip-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes photo-strip-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-strip {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .photo-strip-track {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .photo-strip {
+    padding: 0 0 3rem;
+  }
+
+  .photo-strip-group {
+    gap: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  .photo-strip-item {
+    width: 225px;
+  }
+}
+
+/* Compact 6-step teaser band on homepage linking to /services */
+.process-teaser {
+  background: var(--harbor);
+  color: var(--light);
+  padding: clamp(4.5rem, 8.5vw, 7rem) 0;
+}
+
+.process-teaser-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+}
+
+.process-teaser-head .section-lead {
+  margin-top: 0.9rem;
+}
+
+.process-teaser-grid {
+  list-style: none;
+  margin-top: 2.75rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 2.5rem;
+  border-top: 1px solid var(--rule-dark);
+}
+
+.process-teaser-grid li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.teaser-num {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.teaser-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 1.5vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--white);
+}
+
+@media (max-width: 920px) {
+  .process-teaser-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .process-teaser {
+    padding: 3.5rem 0;
+  }
+
+  .process-teaser-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .process-teaser-grid {
+    margin-top: 2rem;
+    grid-template-columns: 1fr;
+  }
+
+  .process-teaser-grid li {
+    padding: 1rem 0;
+  }
+}
+
 .process {
   background: var(--harbor);
   color: var(--light);
@@ -1422,6 +1641,45 @@ html.intro-complete .intro-hero-layer {
   text-wrap: balance;
 }
 
+.pencil-word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.pencil-underline {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.14em;
+  width: 104%;
+  height: 0.3em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pencil-stroke {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  transition: stroke-dashoffset 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+}
+
+.pencil-stroke-2 {
+  transition-duration: 0.58s;
+  transition-delay: 0.42s;
+}
+
+.contact-inner.is-visible .pencil-stroke {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pencil-stroke {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}
+
 .contact-copy {
   margin-top: 1.35rem;
   font-size: 1.14rem;
@@ -1703,7 +1961,8 @@ html.tx-active .page-transition {
     grid-column: 1;
     justify-self: stretch;
     width: 100%;
-    margin: 1.25rem 0 0;
+    aspect-ratio: 16 / 9;
+    margin: 0.9rem 0 0;
   }
 
   .nav-cta-mobile {
@@ -1835,8 +2094,9 @@ html.tx-active .page-transition {
   }
 
   .timeline {
-    margin-top: 3rem;
-    padding: 1rem 0 1.5rem;
+    margin-top: 2.5rem;
+    padding: 0.75rem 0 1.25rem;
+    gap: 1.85rem;
   }
 
   .step-body h3 {
@@ -1861,16 +2121,30 @@ html.tx-active .page-transition {
     padding-right: 1.6rem;
   }
 
+  .showcase-content {
+    gap: 0.75rem;
+  }
+
+  .showcase-content h2 {
+    margin-bottom: 0.25rem;
+  }
+
   .showcase-content,
   .engagement-body,
   .contact-form-panel,
   .founding-box,
   .showcase-open {
-    padding: 1.5rem;
+    padding: 1.25rem 1.35rem;
   }
 
-  .showcase-media {
-    min-height: 200px;
+  .showcase-media,
+  .media-slot {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .contact-aside {
+    gap: 1.35rem;
   }
 
   /* Prevent iOS Safari zoom on input focus */

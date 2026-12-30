@@ -22,9 +22,14 @@ import { INDUSTRIES } from "../data/industries";
             <div class="showcase-content">
               <div>
                 <h2>{industry.title}</h2>
-                <p>{industry.description}</p>
+                <details class="mobile-more" open>
+                  <summary>Learn more</summary>
+                  <div class="mobile-more-body">
+                    <p>{industry.description}</p>
+                    <p class="showcase-deliverables">{industry.deliverables}</p>
+                  </div>
+                </details>
               </div>
-              <p class="showcase-deliverables">{industry.deliverables}</p>
             </div>
             <div class="showcase-media">
               {industry.mediaSrc ? (

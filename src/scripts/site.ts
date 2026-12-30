@@ -69,3 +69,16 @@ if (riseEls.length > 0) {
     riseEls.forEach((el) => riseObserver.observe(el));
   }
 }
+
+// 4. Mobile-only "Learn more" disclosures: open by default on desktop (> 640px), collapsed on mobile (<= 640px)
+const mobileMores = document.querySelectorAll<HTMLDetailsElement>("details.mobile-more");
+if (mobileMores.length > 0) {
+  const mobileMq = window.matchMedia("(max-width: 640px)");
+  const syncMobileMores = () => {
+    mobileMores.forEach((det) => {
+      det.open = !mobileMq.matches;
+    });
+  };
+  syncMobileMores();
+  mobileMq.addEventListener("change", syncMobileMores);
+}

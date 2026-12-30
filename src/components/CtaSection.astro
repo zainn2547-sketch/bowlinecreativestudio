@@ -6,6 +6,7 @@ interface Props {
   secondaryLabel: string;
   secondaryExternal?: boolean;
   scrollRise?: boolean;
+  underlineWord?: string;
 }
 
 const {
@@ -15,12 +16,32 @@ const {
   secondaryLabel,
   secondaryExternal = false,
   scrollRise = true,
+  underlineWord,
 } = Astro.props;
+
+let headingBefore = heading;
+let headingWord = "";
+let headingAfter = "";
+
+if (underlineWord) {
+  const idx = heading.toLowerCase().indexOf(underlineWord.toLowerCase());
+  if (idx !== -1) {
+    headingBefore = heading.slice(0, idx);
+    headingWord = heading.slice(idx, idx + underlineWord.length);
+    headingAfter = heading.slice(idx + underlineWord.length);
+  }
+}
 ---
 
 <section class="contact">
   <div class:list={["container", "contact-inner", scrollRise && "scroll-rise"]}>
-    <h2 class="contact-heading">{heading}</h2>
+    <h2 class="contact-heading">
+      {headingWord ? (
+        <>{headingBefore}<span class="pencil-word">{headingWord}<svg class="pencil-underline" viewBox="0 0 220 20" preserveAspectRatio="none" fill="none" aria-hidden="true"><path class="pencil-stroke" d="M 4 13 C 48 6, 118 4, 214 11" stroke="#CD8F00" stroke-width="3.6" stroke-linecap="round" /><path class="pencil-stroke pencil-stroke-2" d="M 18 16 C 72 10, 148 9, 204 14" stroke="#CD8F00" stroke-width="2" stroke-linecap="round" opacity="0.72" /></svg></span>{headingAfter}</>
+      ) : (
+        heading
+      )}
+    </h2>
     <p class="contact-copy">{copy}</p>
     <div class="contact-actions">
       <a href="/contact" class="btn-gold btn-lg">Start a project</a>
