@@ -1,6 +1,7 @@
 // Pure scroll-driven logo intro on /:
-// Plays fresh on each page reload, then locks permanently once scrolled past (never rewinds on scroll up).
-// On mobile/touch viewports, a single natural upward swipe smoothly completes the reveal.
+// Desktop: smooth scroll-linked draw & fade-out (unchanged).
+// Mobile/touch: locks page scroll during the intro so a single upward swipe finishes the animation
+// cleanly and lands at the very top of the homepage hero without bleeding scroll momentum onto the page.
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const header = document.getElementById("siteHeader");
@@ -30,6 +31,7 @@ if (introStage && introLogoLayer && introHeroLayer && !prefersReducedMotion) {
   let introRaf = 0;
   let touchStartY = 0;
   let touchDeltaY = 0;
+  let lastAutoTime = 0;
 
   const lockIntroComplete = () => {
     if (introFinished) return;
@@ -40,8 +42,12 @@ if (introStage && introLogoLayer && introHeroLayer && !prefersReducedMotion) {
       introRaf = 0;
     }
 
-    // Keep exact scroll position visually locked onto the settled hero (zero jump when collapsing spacer)
-    const offsetPastHero = Math.max(window.scrollY - (introStage.offsetHeight - window.innerHeight), 0);
+    const mobile = isMobileIntro();
+    const offsetPastHero = mobile
+      ? 0
+      : Math.max(window.scrollY - (introStage.offsetHeight - window.innerHeight), 0);
+
+    document.documentElement.classList.remove("intro-mobile-lock");
     document.documentElement.classList.add("intro-complete");
     introLogoLayer.style.cssText = "";
     introHeroLayer.style.cssText = "";
@@ -54,6 +60,7 @@ if (introStage && introLogoLayer && introHeroLayer && !prefersReducedMotion) {
     window.removeEventListener("touchstart", onTouchStart);
     window.removeEventListener("touchmove", onTouchMove);
     window.removeEventListener("touchend", onTouchEnd);
+    window.removeEventListener("touchcancel", onTouchEnd);
   };
 
   const renderIntro = (p: number) => {
@@ -84,15 +91,16 @@ if (introStage && introLogoLayer && introHeroLayer && !prefersReducedMotion) {
     }
   };
 
-  const stepIntro = () => {
+  const stepIntro = (now: number) => {
     if (introFinished) return;
-    const mobile = isMobileIntro();
 
     if (autoCompleting) {
-      // Smooth single-swipe completion glide (~420ms) on mobile
-      smoothP = Math.min(smoothP + 0.045, 1);
+      // Time-based smooth glide (~520ms for full 0->1) regardless of 60Hz/120Hz mobile refresh rate
+      const dt = Math.min(Math.max(now - lastAutoTime, 0), 32);
+      lastAutoTime = now;
+      smoothP = Math.min(smoothP + dt / 520, 1);
       renderIntro(smoothP);
-      if (smoothP >= 0.995) {
+      if (smoothP >= 0.998) {
         lockIntroComplete();
         return;
       }
@@ -111,8 +119,7 @@ if (introStage && introLogoLayer && introHeroLayer && !prefersReducedMotion) {
       return;
     }
 
-    // Desktop keeps gentle 0.13 inertia for wheel notches; mobile uses snappier 0.22 thumb tracking
-    smoothP += diff * (mobile ? 0.22 : 0.13);
+    smoothP += diff * (isMobileIntro() ? 0.24 : 0.13);
     renderIntro(smoothP);
     if (smoothP >= 0.985 && targetP >= 0.99) {
       lockIntroComplete();
@@ -125,12 +132,12 @@ if (introStage && introLogoLayer && introHeroLayer && !prefersReducedMotion) {
     if (introFinished || autoCompleting || !isMobileIntro()) return;
     autoCompleting = true;
     targetP = 1;
+    lastAutoTime = performance.now();
     if (!introRaf) {
       introRaf = requestAnimationFrame(stepIntro);
     }
   };
 
-  // Lock total scroll distance from initial height so mobile URL-bar collapse doesn't jump progress
   let totalScrollDist = Math.max(introStage.offsetHeight - window.innerHeight, 1);
   let lastViewportW = window.innerWidth;
 
@@ -139,52 +146,78 @@ if (introStage && introLogoLayer && introHeroLayer && !prefersReducedMotion) {
     if (window.innerWidth !== lastViewportW) {
       lastViewportW = window.innerWidth;
       totalScrollDist = Math.max(introStage.offsetHeight - window.innerHeight, 1);
+      document.documentElement.classList.toggle("intro-mobile-lock", isMobileIntro());
     }
-    onIntroScroll();
+    if (!isMobileIntro()) {
+      onIntroScroll();
+    }
   };
 
   const onIntroScroll = () => {
-    if (introFinished || autoCompleting) return;
+    if (introFinished || autoCompleting || isMobileIntro()) return;
     targetP = clamp01(window.scrollY / totalScrollDist);
-    // On mobile, once a swipe crosses 38% of the short track, glide cleanly to completion
-    if (isMobileIntro() && targetP >= 0.38) {
-      triggerMobileAutoComplete();
-      return;
-    }
     if (!introRaf) {
       introRaf = requestAnimationFrame(stepIntro);
     }
   };
 
   const onTouchStart = (e: TouchEvent) => {
-    if (introFinished || autoCompleting || e.touches.length !== 1) return;
+    if (introFinished || autoCompleting || !isMobileIntro() || e.touches.length !== 1) return;
     touchStartY = e.touches[0].clientY;
     touchDeltaY = 0;
   };
 
   const onTouchMove = (e: TouchEvent) => {
-    if (introFinished || autoCompleting || e.touches.length !== 1) return;
-    touchDeltaY = touchStartY - e.touches[0].clientY;
-  };
+    if (introFinished || !isMobileIntro() || e.touches.length !== 1) return;
+    // Block native page scrolling while intro is active so zero scroll bleeds onto the homepage
+    if (e.cancelable) e.preventDefault();
+    if (autoCompleting) return;
 
-  const onTouchEnd = () => {
-    if (introFinished || autoCompleting || !isMobileIntro()) return;
-    // Any deliberate upward swipe (> 32px) or partial scroll (> 18%) completes in one smooth motion
-    if (touchDeltaY > 32 || targetP >= 0.18) {
+    touchDeltaY = Math.max(touchStartY - e.touches[0].clientY, 0);
+    // Live tactile feedback under the thumb, then auto-complete once dragged > 55px
+    targetP = clamp01(touchDeltaY / 160);
+    if (!introRaf) {
+      introRaf = requestAnimationFrame(stepIntro);
+    }
+    if (touchDeltaY >= 55) {
       triggerMobileAutoComplete();
     }
   };
 
-  window.addEventListener("scroll", onIntroScroll, { passive: true });
-  window.addEventListener("resize", onIntroResize, { passive: true });
-  window.addEventListener("touchstart", onTouchStart, { passive: true });
-  window.addEventListener("touchmove", onTouchMove, { passive: true });
-  window.addEventListener("touchend", onTouchEnd, { passive: true });
+  const onTouchEnd = () => {
+    if (introFinished || autoCompleting || !isMobileIntro()) return;
+    if (touchDeltaY > 24 || targetP >= 0.14) {
+      triggerMobileAutoComplete();
+    } else {
+      // Tiny accidental tap: spring cleanly back to 0
+      targetP = 0;
+      if (!introRaf) {
+        introRaf = requestAnimationFrame(stepIntro);
+      }
+    }
+  };
 
-  targetP = clamp01(window.scrollY / totalScrollDist);
-  smoothP = targetP;
-  renderIntro(smoothP);
-  if (targetP >= 0.99) {
+  // If landing via hash or already scrolled down, skip intro immediately
+  if (window.scrollY > 10 || window.location.hash) {
     lockIntroComplete();
+  } else {
+    if (isMobileIntro()) {
+      document.documentElement.classList.add("intro-mobile-lock");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    window.addEventListener("scroll", onIntroScroll, { passive: true });
+    window.addEventListener("resize", onIntroResize, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+
+    targetP = isMobileIntro() ? 0 : clamp01(window.scrollY / totalScrollDist);
+    smoothP = targetP;
+    renderIntro(smoothP);
+    if (!isMobileIntro() && targetP >= 0.99) {
+      lockIntroComplete();
+    }
   }
 }

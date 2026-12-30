@@ -856,6 +856,13 @@ button {
   pointer-events: auto;
 }
 
+html.intro-mobile-lock,
+html.intro-mobile-lock body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
 /* Once the intro finishes, match the exact 100svh geometry so ZERO pixels jump */
 html.intro-complete .site-header--intro {
   opacity: 1;
