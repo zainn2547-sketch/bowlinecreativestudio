@@ -1,0 +1,19 @@
+---
+import { NAV_LINKS, SITE, SOCIAL_LINKS } from "../data/site";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year">{currentYear}</span> {SITE.name}, {SITE.location}</p>
+    <nav aria-label="Footer navigation">
+      {NAV_LINKS.map((link) => (
+        <a href={link.href}>{link.footerLabel}</a>
+      ))}
+      {SOCIAL_LINKS.map((social) => (
+        <a href={social.url} target="_blank" rel="noopener noreferrer">{social.label}</a>
+      ))}
+    </nav>
+  </div>
+</footer>

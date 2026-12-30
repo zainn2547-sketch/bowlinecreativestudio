@@ -1,0 +1,127 @@
+---
+import BrandRibbon from "./BrandRibbon.astro";
+---
+
+<section class="intro-stage" id="top" aria-label="Bowline Creative Studio intro">
+  <div class="intro-sticky">
+    <!-- Layer 1: Centered original Bowline SVG logo whose gold curves draw strictly with scroll -->
+    <div class="intro-logo-layer" id="introLogoLayer">
+      <svg
+        class="intro-logo-svg"
+        viewBox="0 0 5000 5000"
+        xmlns="http://www.w3.org/2000/svg"
+        style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="introFade" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+            <stop offset="8%" stop-color="#FFFFFF" stop-opacity="1"></stop>
+            <stop offset="92%" stop-color="#FFFFFF" stop-opacity="1"></stop>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+          </linearGradient>
+          <mask id="introCurvesMask" maskUnits="userSpaceOnUse" x="0" y="0" width="5000" height="5000">
+            <rect x="0" y="0" width="5000" height="5000" fill="url(#introFade)"></rect>
+          </mask>
+        </defs>
+
+        <!-- Faint ghost trace of your exact B curves so the eye anticipates the path -->
+        <g mask="url(#introCurvesMask)" opacity="0.12">
+          <g transform="matrix(1.772165,0,0,1.772165,-1635.865929,-2888.933929)">
+            <path
+              d="M923.089,4460.823C1884.486,4253.79 2985.765,3841.384 2953.658,3454.492C2938.287,3269.28 2872.307,3203.237 2594.331,3113.212C2322.937,3025.319 1629.648,2798.602 1622.805,2529.582C1618.293,2352.224 2218.305,2157.026 2074.162,1957.759C1993.757,1846.606 1397.494,1656.823 978.553,1601.551"
+              style="fill:none;stroke:#CD8F00;stroke-width:62px;"
+            ></path>
+          </g>
+          <g transform="matrix(1.102769,0,0,1.102769,240.902448,-225.828897)">
+            <g transform="matrix(1.772165,0,0,1.772165,-958.589765,-2820.412273)">
+              <g transform="matrix(1,0,0,1,-63.219608,16.146646)">
+                <path
+                  d="M1324.935,4415.998C2286.332,4208.965 2770.792,3894.21 2788.626,3462.339C2797.136,3256.275 2643.131,3109.532 2490.638,2943.53C2313.1,2750.265 1596.029,2715.13 1633.131,2435.661C1682.874,2149.303 2032.238,2252.555 2028.626,2003.304C2026.508,1857.223 1620.934,1463.596 627.063,1661.575"
+                  style="fill:none;stroke:#CD8F00;stroke-width:56px;"
+                ></path>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- Scroll-drawn solid gold B curves -->
+        <g mask="url(#introCurvesMask)">
+          <g transform="matrix(1.772165,0,0,1.772165,-1635.865929,-2888.933929)">
+            <path
+              class="intro-draw"
+              d="M923.089,4460.823C1884.486,4253.79 2985.765,3841.384 2953.658,3454.492C2938.287,3269.28 2872.307,3203.237 2594.331,3113.212C2322.937,3025.319 1629.648,2798.602 1622.805,2529.582C1618.293,2352.224 2218.305,2157.026 2074.162,1957.759C1993.757,1846.606 1397.494,1656.823 978.553,1601.551"
+              style="fill:none;stroke:#CD8F00;stroke-width:62px;"
+            ></path>
+          </g>
+          <g transform="matrix(1.102769,0,0,1.102769,240.902448,-225.828897)">
+            <g transform="matrix(1.772165,0,0,1.772165,-958.589765,-2820.412273)">
+              <g transform="matrix(1,0,0,1,-63.219608,16.146646)">
+                <path
+                  class="intro-draw"
+                  d="M1324.935,4415.998C2286.332,4208.965 2770.792,3894.21 2788.626,3462.339C2797.136,3256.275 2643.131,3109.532 2490.638,2943.53C2313.1,2750.265 1596.029,2715.13 1633.131,2435.661C1682.874,2149.303 2032.238,2252.555 2028.626,2003.304C2026.508,1857.223 1620.934,1463.596 627.063,1661.575"
+                  style="fill:none;stroke:#CD8F00;stroke-width:56px;"
+                ></path>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- Exact original bowline creative wordmark -->
+        <g transform="matrix(1.230516,0,0,1.230516,-537.709962,372.078522)">
+          <g transform="matrix(0.847348,0,0,0.848228,-186.304322,924.520059)">
+            <g transform="matrix(0.973983,0,0,0.973983,1018.387327,1286.992605)">
+              <text
+                x="0px"
+                y="0px"
+                style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:1041.667px;fill:#003155;"
+              >b<tspan style="letter-spacing:-15.63px">o</tspan>wli<tspan style="letter-spacing:5.21px">n</tspan>e</text>
+            </g>
+          </g>
+        </g>
+        <g transform="matrix(1,0,0,1,223.374868,876.191479)">
+          <g transform="matrix(1.158527,0,0,1.158527,-373.063566,418.134076)">
+            <g transform="matrix(0.9,0,0,0.900936,-351.277691,897.968896)">
+              <g transform="matrix(0.973983,0,0,0.973983,1018.387327,1286.992605)">
+                <g transform="matrix(0.5,0,0,0.5,895.777686,-322.558136)">
+                  <text
+                    x="0px"
+                    y="0px"
+                    style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:1041.667px;fill:#003155;"
+                  >c<tspan style="letter-spacing:-10.42px">r</tspan><tspan style="letter-spacing:-15.63px">e</tspan>ati<tspan style="letter-spacing:-15.63px">v</tspan>e</text>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <div class="intro-cue" id="introCue">
+        <span>Scroll to explore</span>
+        <span class="intro-cue-line" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <!-- Layer 2: Homepage hero opens smoothly out after the B finishes drawing, with the signature curves behind it -->
+    <div class="intro-hero-layer" id="introHeroLayer">
+      <BrandRibbon variant="hero" />
+
+      <div class="container hero-inner">
+        <h1 class="hero-title">Bowline Creative Studio</h1>
+        <p class="hero-lead">
+          Tied to your brand, built to convert. We plan, shoot, edit, publish,
+          measure, and run the ads for businesses across Calgary and Alberta.
+        </p>
+
+        <div class="hero-actions">
+          <a href="/contact" class="btn-primary btn-lg">Start a project</a>
+          <a href="/services" class="btn-quiet btn-lg">Explore services</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "../scripts/intro.ts";
+</script>

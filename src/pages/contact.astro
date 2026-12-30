@@ -1,0 +1,114 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { SITE } from "../data/site";
+---
+
+<BaseLayout
+  title="Contact | Bowline Creative Studio"
+  description="Start a video production, social media, or Meta ads project with Bowline Creative Studio in Calgary, Alberta."
+>
+  <PageHero
+    title="Start a project."
+    lead="Tell us a bit about your project and how to reach you. We will follow up by email or phone to talk through next steps."
+  />
+
+  <section class="contact-page">
+    <div class="container contact-page-grid scroll-rise">
+      <div class="contact-form-panel">
+        <div id="inquiryFormWrap">
+          <h2>Project inquiry</h2>
+          <p class="dialog-sub">Share your details below so we can get back to you prepared.</p>
+
+          <!-- Ready to connect to a Cloudflare form endpoint later via SITE.contactFormEndpoint -->
+          <form
+            id="inquiryForm"
+            class="inquiry-form"
+            data-endpoint={SITE.contactFormEndpoint || undefined}
+            data-email={SITE.email}
+            novalidate
+          >
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" placeholder="Your full name" autocomplete="name" required />
+            </label>
+            <label>
+              <span>Business (optional)</span>
+              <input type="text" name="business" placeholder="Company or brand name" autocomplete="organization" />
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" placeholder="you@business.com" autocomplete="email" required />
+            </label>
+            <label>
+              <span>Phone number</span>
+              <input type="tel" name="phone" placeholder="(403) 555-0100" autocomplete="tel" required />
+            </label>
+            <label>
+              <span>What you need</span>
+              <select name="service" required>
+                <option value="" selected disabled>Select an option</option>
+                <option value="Full chain (ideation to ads)">Full chain (ideation to ads)</option>
+                <option value="Filming and editing">Filming and editing</option>
+                <option value="Social media management">Social media management</option>
+                <option value="Paid Meta ads">Paid Meta ads</option>
+                <option value="Founding client partnership">Founding client partnership</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>
+              <span>Project description</span>
+              <textarea name="notes" rows="4" placeholder="Tell us about your project, goals, and timeline" required></textarea>
+            </label>
+            <button class="btn-gold btn-full" type="submit">Get in touch</button>
+          </form>
+        </div>
+
+        <div id="inquirySuccess" class="inquiry-success" hidden>
+          <h2>Inquiry ready</h2>
+          <p class="dialog-sub">
+            Your details are copied to your clipboard. Open your email app below to
+            send them straight to {SITE.email}.
+          </p>
+          <div class="success-actions">
+            <a class="btn-gold btn-full" id="mailtoBtn" href={`mailto:${SITE.email}`}>
+              Email {SITE.email}
+            </a>
+            <button class="btn-ghost-light btn-full" id="copyAgainBtn" type="button">
+              Copy inquiry again
+            </button>
+            <button class="btn-ghost-light btn-full" id="newInquiryBtn" type="button">
+              Submit another inquiry
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="contact-aside">
+        <div>
+          <h3>How to reach us</h3>
+          <p>Submit the form or email us directly at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+          <p style="margin-top: 0.4rem;">Direct: <a href={`mailto:${SITE.directEmail}`}>{SITE.directEmail}</a></p>
+        </div>
+
+        <div>
+          <h3>Where we work</h3>
+          <p>Based in Calgary, Alberta, and available across surrounding areas.</p>
+        </div>
+
+        <div>
+          <h3>What happens next</h3>
+          <ul>
+            <li>1. We review your inquiry and reply by email or phone.</li>
+            <li>2. A quick chat to align on goals and scope.</li>
+            <li>3. A straightforward plan for your shoot, content, or ads.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    import "../scripts/contact.ts";
+  </script>
+</BaseLayout>

@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+.cloudflare/
+.wrangler/
+
+# Environment variables
+.env
+.env.*
+.dev.vars*
+!.env.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db

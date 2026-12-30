@@ -1,0 +1,35 @@
+---
+const capabilities = [
+  "Ideation",
+  "Cinematography",
+  "Editing and colour",
+  "Social media management",
+  "Analytics",
+  "Meta ads",
+  "Ideation",
+  "Cinematography",
+  "Editing and colour",
+  "Social media management",
+  "Analytics",
+  "Meta ads",
+];
+---
+
+<section class="marquee-section" aria-label="Core capabilities">
+  <div class="marquee-track">
+    <div class="marquee-group">
+      {capabilities.map((item) => (
+        <>
+          <span>{item}</span><i class="sep" aria-hidden="true"></i>
+        </>
+      ))}
+    </div>
+    <div class="marquee-group" aria-hidden="true">
+      {capabilities.map((item) => (
+        <>
+          <span>{item}</span><i class="sep"></i>
+        </>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+---
+import BrandRibbon from "./BrandRibbon.astro";
+
+interface Props {
+  title: string;
+  lead: string;
+}
+
+const { title, lead } = Astro.props;
+---
+
+<section class="page-hero">
+  <BrandRibbon variant="page" />
+
+  <div class="container page-hero-inner">
+    <h1 class="page-title">{title}</h1>
+    <p class="page-lead">{lead}</p>
+  </div>
+</section>

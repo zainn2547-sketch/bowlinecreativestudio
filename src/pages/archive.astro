@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaSection from "../components/CtaSection.astro";
+import { SOCIAL_LINKS } from "../data/site";
+---
+
+<BaseLayout
+  title="Work and Archive | Bowline Creative Studio"
+  description="Bowline Creative Studio is taking on founding client partnerships in Calgary. Follow @bowlinecreatives on Instagram."
+>
+  <PageHero
+    title="Work and archive."
+    lead="We are a new studio in Calgary, so you will not find borrowed logos or fake case studies here. As our first client projects wrap, they will live on this page."
+  />
+
+  <section class="archive">
+    <div class="container">
+      <div class="archive-grid scroll-rise">
+        <div>
+          <h2 class="section-heading">Follow along while the first roster builds</h2>
+          <p class="section-lead">
+            For behind-the-scenes updates, studio progress, and ongoing visual work,
+            follow @bowlinecreatives on Instagram below.
+          </p>
+          <div class="archive-links">
+            {SOCIAL_LINKS.map((social) => (
+              <a href={social.url} target="_blank" rel="noopener noreferrer">{social.label}</a>
+            ))}
+          </div>
+        </div>
+
+        <aside class="founding-box">
+          <h3>Founding client partnerships</h3>
+          <p>
+            We are taking on a small number of local Calgary businesses right now at
+            founding rates for full-chain content, social management, and paid ads.
+            In return, you get direct attention from start to finish and help shape our
+            first case studies.
+          </p>
+          <a href="/contact" class="btn-gold">Ask about founding rates</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="engagements">
+    <div class="container scroll-rise">
+      <h2 class="section-heading">What gets added here</h2>
+      <ul class="index-list">
+        <li class="index-row">
+          <h3>Client films and reels</h3>
+          <p>Completed brand videos, short-form edits, and campaign creative shot across Calgary and Alberta.</p>
+        </li>
+        <li class="index-row">
+          <h3>Before and after results</h3>
+          <p>Straightforward notes on reach, retention, and ad performance once campaigns have real numbers behind them.</p>
+        </li>
+        <li class="index-row">
+          <h3>Behind the scenes</h3>
+          <p>Ongoing shoots, edits, and studio updates posted regularly at @bowlinecreatives on Instagram.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaSection
+    heading="Ready to grow your views and reach?"
+    copy="Tell us what your business is working toward and we will put together a straightforward starting point."
+    secondaryHref="https://instagram.com/bowlinecreatives"
+    secondaryLabel="Message @bowlinecreatives"
+    secondaryExternal={true}
+  />
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+import BrandLogo from "./BrandLogo.astro";
+
+interface Props {
+  intro?: boolean;
+}
+
+const { intro = false } = Astro.props;
+---
+
+<header class:list={["site-header", intro && "site-header--intro"]} id="siteHeader">
+  <a href="/" class="brand" aria-label="Bowline Creative Studio home">
+    <BrandLogo />
+  </a>
+
+  <div class="header-actions">
+    <a href="/contact" class="btn-primary">Start a project</a>
+    <button class="btn-menu" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteMenu">
+      <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+      <span class="menu-label">Menu</span>
+    </button>
+  </div>
+</header>

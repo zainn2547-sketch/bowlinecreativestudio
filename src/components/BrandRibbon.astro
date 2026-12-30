@@ -1,0 +1,28 @@
+---
+interface Props {
+  variant: "hero" | "page";
+}
+
+const { variant } = Astro.props;
+const className = variant === "hero" ? "hero-bg-ribbon" : "page-hero-ribbon";
+const viewBox = variant === "hero" ? "0 100 5000 4780" : "0 0 5000 5000";
+---
+
+<svg class={className} viewBox={viewBox} preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
+  <g transform="matrix(1.772165,0,0,1.772165,-1635.865929,-2888.933929)">
+    <path
+      d="M923.089,4460.823C1884.486,4253.79 2985.765,3841.384 2953.658,3454.492C2938.287,3269.28 2872.307,3203.237 2594.331,3113.212C2322.937,3025.319 1629.648,2798.602 1622.805,2529.582C1618.293,2352.224 2218.305,2157.026 2074.162,1957.759C1993.757,1846.606 1397.494,1656.823 978.553,1601.551"
+      style="fill:none;stroke:#CD8F00;stroke-width:20px;stroke-linecap:round;stroke-linejoin:round;"
+    ></path>
+  </g>
+  <g transform="matrix(1.102769,0,0,1.102769,240.902448,-225.828897)">
+    <g transform="matrix(1.772165,0,0,1.772165,-958.589765,-2820.412273)">
+      <g transform="matrix(1,0,0,1,-63.219608,16.146646)">
+        <path
+          d="M1324.935,4415.998C2286.332,4208.965 2770.792,3894.21 2788.626,3462.339C2797.136,3256.275 2643.131,3109.532 2490.638,2943.53C2313.1,2750.265 1596.029,2715.13 1633.131,2435.661C1682.874,2149.303 2032.238,2252.555 2028.626,2003.304C2026.508,1857.223 1620.934,1463.596 627.063,1661.575"
+          style="fill:none;stroke:#CD8F00;stroke-width:18px;stroke-linecap:round;stroke-linejoin:round;"
+        ></path>
+      </g>
+    </g>
+  </g>
+</svg>
