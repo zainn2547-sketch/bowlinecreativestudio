@@ -61,11 +61,16 @@ const faqSchema = {
               )}
               <h3>{tier.title}</h3>
               <p>{tier.summary}</p>
-              <ul class="tier-bullets">
-                {tier.bullets.map((bullet) => (
-                  <li>{bullet}</li>
-                ))}
-              </ul>
+              <details class="mobile-more mobile-more--tier" open>
+                <summary>What's included</summary>
+                <div class="mobile-more-body">
+                  <ul class="tier-bullets">
+                    {tier.bullets.map((bullet) => (
+                      <li>{bullet}</li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
               <a
                 href={`/contact?service=${tier.slug}`}
                 class:list={[tier.recommended ? "btn-gold" : "btn-primary", "tier-cta"]}

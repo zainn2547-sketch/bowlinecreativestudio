@@ -432,7 +432,7 @@ button {
 /* Selected photography grid on /archive */
 .archive-gallery {
   background: var(--white);
-  padding: 0 0 clamp(4.5rem, 9vw, 7.5rem);
+  padding: clamp(3.75rem, 7vw, 5.5rem) 0 clamp(4.5rem, 9vw, 7.5rem);
 }
 
 .archive-gallery .section-lead {
@@ -515,7 +515,7 @@ button {
   }
 
   .archive-gallery {
-    padding: 0 0 3.5rem;
+    padding: 3rem 0 3.5rem;
   }
 
   .gallery-grid {
@@ -2386,6 +2386,7 @@ html.tx-active .page-transition {
 .industry-jump-pills {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.55rem;
 }
 
@@ -2426,22 +2427,52 @@ html.tx-active .page-transition {
   margin-bottom: 0.4rem;
 }
 
-.mobile-more--industry summary {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--gold);
+.industry-shoot-pill {
   margin-top: 1.15rem;
-  margin-bottom: 0.45rem;
-  pointer-events: none;
-  cursor: default;
 }
 
-.mobile-more--industry summary::before {
+.industry-shoot-pill summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  list-style: none;
+  min-height: 44px;
+  padding: 0.45rem 1.05rem;
+  border-radius: 999px;
+  background: rgba(205, 143, 0, 0.12);
+  border: 1px solid rgba(205, 143, 0, 0.55);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--gold);
+  cursor: pointer;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.industry-shoot-pill summary::-webkit-details-marker {
   display: none;
+}
+
+.industry-shoot-pill summary::after {
+  content: "+";
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform 0.22s var(--ease);
+}
+
+.industry-shoot-pill[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.industry-shoot-pill summary:hover,
+.industry-shoot-pill[open] summary {
+  background: rgba(205, 143, 0, 0.22);
+  border-color: var(--gold);
+  color: var(--white);
+}
+
+.industry-shoot-body {
+  padding-top: 0.9rem;
 }
 
 .contact-context-badge {
@@ -2779,33 +2810,31 @@ html.tx-active .page-transition {
     grid-column: span 1;
   }
 
-  .mobile-more--industry {
-    margin-top: 0.9rem;
-    border-top: 1px solid var(--rule-dark);
-    border-bottom: 1px solid var(--rule-dark);
+  .mobile-more--tier {
+    margin: 0.25rem 0 0.9rem;
   }
 
-  .mobile-more--industry summary {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    pointer-events: auto;
-    cursor: pointer;
-    font-size: 0.9rem;
-    text-transform: none;
-    letter-spacing: 0;
-    margin-top: 0;
-    margin-bottom: 0;
-    padding: 0.65rem 0;
+  .mobile-more--tier summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    color: var(--navy);
+    font-size: 0.84rem;
+    font-weight: 600;
   }
 
-  .mobile-more--industry summary::before {
-    display: inline-block;
+  .mobile-more--tier summary::before {
+    color: var(--gold);
     order: 2;
   }
 
-  .mobile-more--industry .mobile-more-body {
-    padding-bottom: 0.85rem;
+  .mobile-more--tier .tier-bullets {
+    margin-bottom: 0.25rem;
   }
 
   .showcase-media {
