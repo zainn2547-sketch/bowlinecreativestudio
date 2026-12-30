@@ -710,22 +710,6 @@ button {
   }
 }
 
-.brick-cta {
-  align-self: flex-start;
-  padding: 0.85rem 1.5rem;
-  border-radius: var(--radius);
-  background: var(--harbor-deep);
-  color: var(--white);
-  font-family: var(--font-display);
-  font-size: 0.92rem;
-  font-weight: 600;
-  transition: background-color 0.2s var(--ease);
-}
-
-.brick-cta:hover {
-  background: var(--navy);
-}
-
 @media (max-width: 920px) {
   .sectors-grid,
   .contact-page-grid {
@@ -820,6 +804,7 @@ button {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--ink-muted);
+  cursor: pointer;
   transition: opacity 0.2s var(--ease);
 }
 
@@ -1847,7 +1832,6 @@ html.tx-active .page-transition {
   .hero-actions .btn-quiet,
   .contact-actions .btn-gold,
   .contact-actions .btn-ghost-light,
-  .showcase-open .brick-cta,
   .founding-box .btn-gold {
     width: 100%;
     text-align: center;

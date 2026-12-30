@@ -61,6 +61,7 @@ if (introStage && introLogoLayer && introHeroLayer && !prefersReducedMotion) {
     window.removeEventListener("touchmove", onTouchMove);
     window.removeEventListener("touchend", onTouchEnd);
     window.removeEventListener("touchcancel", onTouchEnd);
+    if (introCue) introCue.removeEventListener("click", onCueClick);
   };
 
   const renderIntro = (p: number) => {
@@ -197,6 +198,15 @@ if (introStage && introLogoLayer && introHeroLayer && !prefersReducedMotion) {
     }
   };
 
+  const onCueClick = () => {
+    if (introFinished) return;
+    if (isMobileIntro()) {
+      triggerMobileAutoComplete();
+    } else {
+      window.scrollTo({ top: totalScrollDist, behavior: "smooth" });
+    }
+  };
+
   // If landing via hash or already scrolled down, skip intro immediately
   if (window.scrollY > 10 || window.location.hash) {
     lockIntroComplete();
@@ -212,6 +222,7 @@ if (introStage && introLogoLayer && introHeroLayer && !prefersReducedMotion) {
     window.addEventListener("touchmove", onTouchMove, { passive: false });
     window.addEventListener("touchend", onTouchEnd, { passive: true });
     window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    if (introCue) introCue.addEventListener("click", onCueClick);
 
     targetP = isMobileIntro() ? 0 : clamp01(window.scrollY / totalScrollDist);
     smoothP = targetP;
