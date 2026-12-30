@@ -4,47 +4,85 @@ import NavDialog from "../components/NavDialog.astro";
 import Footer from "../components/Footer.astro";
 import PageTransition from "../components/PageTransition.astro";
 import { SITE, SOCIAL_LINKS } from "../data/site";
+import { ENGAGEMENT_TIERS } from "../data/services";
 import "../styles/global.css";
 
 interface Props {
   title: string;
   description: string;
   intro?: boolean;
+  extraSchema?: Record<string, unknown>;
 }
 
-const { title, description, intro = false } = Astro.props;
+const { title, description, intro = false, extraSchema } = Astro.props;
 const cleanPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const canonicalUrl = new URL(cleanPath, Astro.site ?? SITE.url).toString();
 const ogImageUrl = new URL(SITE.ogImage, Astro.site ?? SITE.url).toString();
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: SITE.name,
-  url: SITE.url,
-  email: SITE.email,
-  image: ogImageUrl,
-  description:
-    "Calgary video production and social media studio handling ideation, filming, editing, social media management, analytics, and Meta ads under one roof.",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Calgary",
-    addressRegion: "AB",
-    addressCountry: "CA",
-  },
-  areaServed: [
-    { "@type": "City", name: "Calgary" },
-    { "@type": "AdministrativeArea", name: "Alberta" },
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      name: SITE.name,
+      url: SITE.url,
+      inLanguage: "en-CA",
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE.url}/#organization`,
+      name: SITE.name,
+      url: SITE.url,
+      email: SITE.email,
+      image: ogImageUrl,
+      description:
+        "Commercial video production, social media management, and Meta ads studio in Calgary, Alberta. Strategy, filming, editing, publishing, analytics, and paid ads under one roof.",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Calgary",
+        addressRegion: "AB",
+        addressCountry: "CA",
+      },
+      areaServed: [
+        { "@type": "City", name: "Calgary" },
+        { "@type": "City", name: "Cochrane" },
+        { "@type": "City", name: "Airdrie" },
+        { "@type": "City", name: "Okotoks" },
+        { "@type": "City", name: "Canmore" },
+        { "@type": "AdministrativeArea", name: "Alberta" },
+      ],
+      serviceType: [
+        "Commercial Video Production",
+        "Short-Form Social Video",
+        "Video Editing and Colour Grading",
+        "Social Media Management",
+        "Paid Meta Advertising",
+        "Content Analytics and Reporting",
+      ],
+      knowsAbout: [
+        "Commercial Video Production",
+        "Meta Ads Management",
+        "Automotive Video Production",
+        "Real Estate Video Marketing",
+        "Industrial Video Production",
+        "Event Coverage",
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Video Production & Paid Social Services",
+        itemListElement: ENGAGEMENT_TIERS.map((tier) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: tier.title,
+            description: tier.summary,
+          },
+        })),
+      },
+      sameAs: SOCIAL_LINKS.map((s) => s.url),
+    },
   ],
-  serviceType: [
-    "Video Production",
-    "Cinematography",
-    "Video Editing",
-    "Social Media Management",
-    "Meta Advertising",
-    "Content Analytics",
-  ],
-  sameAs: SOCIAL_LINKS.map((s) => s.url),
 };
 ---
 
@@ -57,6 +95,7 @@ const structuredData = {
   <meta name="description" content={description} />
   <meta name="theme-color" content="#f5f7f9" />
   <link rel="canonical" href={canonicalUrl} />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={SITE.name} />
@@ -72,6 +111,9 @@ const structuredData = {
   <meta name="twitter:image" content={ogImageUrl} />
 
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  {extraSchema && (
+    <script type="application/ld+json" set:html={JSON.stringify(extraSchema)} />
+  )}
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

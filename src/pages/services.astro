@@ -5,11 +5,25 @@ import ProcessTimeline from "../components/ProcessTimeline.astro";
 import CtaSection from "../components/CtaSection.astro";
 import { ENGAGEMENT_TIERS, SERVICE_FAQS } from "../data/services";
 import { SITE } from "../data/site";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: SERVICE_FAQS.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
 ---
 
 <BaseLayout
   title="Services | Bowline Creative Studio"
   description="End-to-end commercial video production, social media publishing, analytics, and paid Meta ads in Calgary, Alberta."
+  extraSchema={faqSchema}
 >
   <PageHero
     title="Services built to turn local attention into leads."
