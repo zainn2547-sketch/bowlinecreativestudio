@@ -27,7 +27,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Home", footerLabel: "Home", href: "/" },
   { label: "Services", footerLabel: "Services", href: "/services" },
   { label: "Industries", footerLabel: "Industries", href: "/industries" },
-  { label: "Work and archive", footerLabel: "Archive", href: "/archive" },
+  { label: "Archive", footerLabel: "Archive", href: "/archive" },
   { label: "Contact", footerLabel: "Contact", href: "/contact" },
 ];
 

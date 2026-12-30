@@ -19,7 +19,7 @@ export const ENGAGEMENT_TIERS: EngagementTier[] = [
     title: "One-Off Campaign Shoot",
     tag: "Launches & flagship listings",
     summary:
-      "Best for product launches, flagship listings, or testing how full-chain production feels before committing monthly.",
+      "Ideal for launches, flagship projects, or testing full-chain production before committing monthly.",
     bullets: [
       "Pre-production creative brief and shot list",
       "Half-day or full-day on-site shoot in Calgary",
@@ -32,7 +32,7 @@ export const ENGAGEMENT_TIERS: EngagementTier[] = [
     title: "Monthly Content & Social Retainer",
     tag: "Consistent local visibility",
     summary:
-      "Built for businesses that want reliable weekly output without managing freelancers or filming in-house.",
+      "Reliable weekly video output and publishing without managing freelancers or filming in-house.",
     bullets: [
       "1 on-site shoot day per month",
       "8 to 12 edited, captioned 9:16 vertical videos",
@@ -46,7 +46,7 @@ export const ENGAGEMENT_TIERS: EngagementTier[] = [
     tag: "Recommended",
     recommended: true,
     summary:
-      "Everything in the Monthly Retainer paired with targeted local Meta ad campaigns built directly from your shoots.",
+      "Monthly content and social management paired with targeted local Meta ad campaigns.",
     bullets: [
       "Everything included in Monthly Content & Social",
       "Local Meta ad setup, audience targeting, and creative testing",

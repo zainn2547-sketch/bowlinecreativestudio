@@ -13,7 +13,7 @@
 - [Home](https://bowlinecreative.ca/): Overview of the end-to-end 6-step production and paid social system, motion showcase, curated stills, monthly deliverables, industries preview, and founder-led approach.
 - [Services](https://bowlinecreative.ca/services): Detailed 6-step workflow, 3 engagement tiers (One-Off Campaign Shoot, Monthly Content & Social Retainer, Full-Funnel Content + Meta Ads), time commitment, Meta ad spend transparency, and FAQs.
 - [Industries](https://bowlinecreative.ca/industries): How the system adapts to Automotive, Industrial, Real estate, Business, and Institutional clients in Calgary and Alberta, including industry bottlenecks and initial video concepts.
-- [Work and Archive](https://bowlinecreative.ca/archive): Selected motion edits and categorized automotive and CW2025 event photography demonstrating lighting, pacing, and colour grading.
+- [Archive](https://bowlinecreative.ca/archive): Selected motion edits and categorized automotive and CW2025 event photography demonstrating lighting, pacing, and colour grading.
 - [Contact](https://bowlinecreative.ca/contact): Project inquiry form, direct email, and 15-minute discovery call booking.
 - [Privacy Policy](https://bowlinecreative.ca/privacy): Data handling for contact form submissions, Cloudflare Web Analytics, and Meta Pixel / advertising cookies.
 

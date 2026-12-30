@@ -31,11 +31,11 @@ const CRAFT_STILLS = [
 const MONTHLY_DELIVERABLES = [
   {
     label: "1 Shoot Day",
-    detail: "On-site filming at your shop, lot, or job site.",
+    detail: "On-site filming at your location.",
   },
   {
     label: "8 to 12 Vertical Videos",
-    detail: "Edited, colour-graded, and captioned for 9:16.",
+    detail: "Edited, graded, and captioned for 9:16.",
   },
   {
     label: "Full Posting Schedule",
@@ -43,7 +43,7 @@ const MONTHLY_DELIVERABLES = [
   },
   {
     label: "Meta Ads & Monthly Report",
-    detail: "Paid local distribution and clear performance tracking.",
+    detail: "Paid local reach and clear tracking.",
   },
 ];
 ---
@@ -61,9 +61,8 @@ const MONTHLY_DELIVERABLES = [
         Commercial video, social, and Meta ads for Calgary businesses.
       </h1>
       <p class="hero-lead">
-        Most production companies shoot the video and disappear. We handle
-        strategy, filming, editing, publishing, and paid ads under one roof so
-        your content actually drives leads.
+        Most studios shoot the video and disappear. We handle strategy, filming,
+        editing, publishing, and Meta ads under one roof so your content drives leads.
       </p>
       <div class="hero-actions">
         <a href="/contact" class="btn-primary btn-lg">Start a project</a>
@@ -77,15 +76,19 @@ const MONTHLY_DELIVERABLES = [
     <div class="container scroll-rise">
       <div class="motion-frame">
         <video
+          data-ambient-video
           src="/assets/reel-home.mp4"
           poster="/assets/reel-home-poster.webp"
           autoplay
           muted
           loop
           playsinline
-          preload="metadata"
+          preload="auto"
           aria-label="Selected motion reel showcasing pacing, lighting, and colour grading"
         ></video>
+        <button type="button" class="video-play-fallback" hidden aria-label="Play motion reel">
+          Play reel
+        </button>
       </div>
       <div class="motion-caption">
         <span>Selected motion cut: lighting, pacing, and colour grading</span>
@@ -103,7 +106,6 @@ const MONTHLY_DELIVERABLES = [
             <div class="craft-media">
               <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
             </div>
-            <figcaption>{item.caption}</figcaption>
           </figure>
         ))}
       </div>

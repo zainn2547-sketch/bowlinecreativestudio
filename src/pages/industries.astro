@@ -15,6 +15,18 @@ import { SITE } from "../data/site";
     lead="The same six-step production and paid social system adapts to how local buyers research, compare, and book in your market."
   />
 
+  <nav class="industry-jump-bar" aria-label="Jump to an industry">
+    <div class="container">
+      <div class="industry-jump-pills">
+        {INDUSTRIES.map((industry) => (
+          <a href={`#${industry.slug}`} class="industry-jump-pill">
+            {industry.title}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+
   <section class="showcase-band">
     <div class="container">
       <div class="showcase-stack">

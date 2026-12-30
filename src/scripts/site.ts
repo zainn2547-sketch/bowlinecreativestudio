@@ -82,3 +82,59 @@ if (mobileMores.length > 0) {
   syncMobileMores();
   mobileMq.addEventListener("change", syncMobileMores);
 }
+
+// 5. Reliable ambient video autoplay (iOS Safari + Chrome) with play fallback
+const ambientVideos = document.querySelectorAll<HTMLVideoElement>("video[data-ambient-video]");
+if (ambientVideos.length > 0 && !prefersReducedMotion) {
+  const tryPlay = (video: HTMLVideoElement) => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    const fallback = video.parentElement?.querySelector<HTMLButtonElement>(".video-play-fallback");
+    const promise = video.play();
+    if (promise && typeof promise.then === "function") {
+      promise
+        .then(() => {
+          if (fallback) fallback.hidden = true;
+        })
+        .catch((err: DOMException) => {
+          if (err && err.name === "AbortError") return;
+          if (fallback) fallback.hidden = false;
+        });
+    }
+  };
+
+  ambientVideos.forEach((video) => {
+    const fallback = video.parentElement?.querySelector<HTMLButtonElement>(".video-play-fallback");
+    if (fallback) {
+      fallback.addEventListener("click", () => {
+        video.muted = true;
+        video.playsInline = true;
+        video.play().then(() => {
+          fallback.hidden = true;
+        }).catch(() => {});
+      });
+    }
+  });
+
+  if ("IntersectionObserver" in window) {
+    const videoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) {
+            if (video.paused) {
+              tryPlay(video);
+            }
+          } else if (!video.paused) {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    ambientVideos.forEach((video) => videoObserver.observe(video));
+  } else {
+    ambientVideos.forEach((video) => tryPlay(video));
+  }
+}
