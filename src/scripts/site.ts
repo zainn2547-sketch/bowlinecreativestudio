@@ -181,3 +181,64 @@ if (stackCards.length > 1 && !prefersReducedMotion) {
   window.addEventListener("resize", requestStackUpdate, { passive: true });
   updateStackDepth();
 }
+
+// 7. Smooth 0fr -> 1fr accordion open & close for all .roadmap-dropdown and .faq-item elements
+const smoothDetails = document.querySelectorAll<HTMLDetailsElement>(
+  "details.roadmap-dropdown, details.faq-item"
+);
+
+smoothDetails.forEach((details) => {
+  const summary = details.querySelector<HTMLElement>(":scope > summary");
+  if (!summary) return;
+
+  // Wrap all non-summary children in a grid 0fr->1fr panel once
+  const panel = document.createElement("div");
+  panel.className = "smooth-details-panel";
+  const inner = document.createElement("div");
+  inner.className = "smooth-details-inner";
+
+  const nodesToMove: ChildNode[] = [];
+  details.childNodes.forEach((node) => {
+    if (node !== summary) nodesToMove.push(node);
+  });
+  nodesToMove.forEach((node) => inner.appendChild(node));
+  panel.appendChild(inner);
+  details.appendChild(panel);
+
+  if (details.open) {
+    details.classList.add("is-expanded");
+  }
+
+  let closeTimer = 0;
+
+  summary.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.clearTimeout(closeTimer);
+
+    if (prefersReducedMotion) {
+      const nextOpen = !details.open;
+      details.open = nextOpen;
+      details.classList.toggle("is-expanded", nextOpen);
+      return;
+    }
+
+    if (!details.open) {
+      details.open = true;
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          details.classList.add("is-expanded");
+        });
+      });
+    } else {
+      details.classList.remove("is-expanded");
+      const finishClose = () => {
+        window.clearTimeout(closeTimer);
+        if (!details.classList.contains("is-expanded")) {
+          details.open = false;
+        }
+      };
+      panel.addEventListener("transitionend", finishClose, { once: true });
+      closeTimer = window.setTimeout(finishClose, 420);
+    }
+  });
+});

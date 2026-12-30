@@ -2251,8 +2251,37 @@ html.tx-active .page-transition {
   transition: transform 0.28s var(--ease);
 }
 
-.roadmap-dropdown[open] summary::before {
+.roadmap-dropdown.is-expanded summary::before {
   transform: rotate(45deg);
+}
+
+.smooth-details-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.34s var(--ease), opacity 0.26s var(--ease);
+}
+
+.is-expanded > .smooth-details-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.smooth-details-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.things-to-know {
+  margin-top: 2rem;
+}
+
+.things-to-know > summary {
+  font-size: 1rem;
+}
+
+.things-to-know .service-callouts {
+  margin-top: 0.85rem;
 }
 
 .roadmap-dropdown-body {
@@ -2485,6 +2514,10 @@ html.tx-active .page-transition {
 }
 
 .faq-item[open] summary::after {
+  transform: rotate(0deg);
+}
+
+.faq-item.is-expanded summary::after {
   transform: rotate(45deg);
 }
 

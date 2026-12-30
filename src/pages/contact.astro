@@ -121,18 +121,25 @@ const SERVICE_OPTIONS = [
           <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
         </div>
 
-        <div>
-          <h3>What happens next</h3>
-          <p>
-            We review your note and reply within one business day with concrete next
-            steps or a quick 15-minute call if it is a fit.
-          </p>
-        </div>
+        <details class="roadmap-dropdown roadmap-dropdown--light">
+          <summary>What happens next</summary>
+          <div class="roadmap-dropdown-body">
+            <p>
+              We review your note and reply within one business day with concrete next
+              steps or a quick 15-minute call if it is a fit.
+            </p>
+          </div>
+        </details>
 
-        <div>
-          <h3>Location</h3>
-          <p>Calgary, Alberta, serving Cochrane, Airdrie, Okotoks, Canmore, and surrounding areas.</p>
-        </div>
+        <details class="roadmap-dropdown roadmap-dropdown--light">
+          <summary>Location</summary>
+          <div class="roadmap-dropdown-body">
+            <p>
+              Calgary, Alberta, serving Cochrane, Airdrie, Okotoks, Canmore, and
+              surrounding areas.
+            </p>
+          </div>
+        </details>
       </aside>
     </div>
   </section>
