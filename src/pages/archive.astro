@@ -127,19 +127,20 @@ const ARCHIVE_STILLS = [
       </div>
 
       <div class="archive-motion-grid">
-        {MOTION_EDITS.map((edit, idx) => (
+        {MOTION_EDITS.map((edit) => (
           <article class="motion-card">
             <div class="motion-card-video">
               <video
-                data-ambient-video={idx === 0 ? "" : undefined}
+                data-ambient-video
                 src={edit.src}
                 poster={edit.poster}
-                autoplay={idx === 0}
+                autoplay
                 muted
                 loop
                 playsinline
-                controls
-                preload={idx === 0 ? "auto" : "metadata"}
+                disablepictureinpicture
+                disableremoteplayback
+                preload="auto"
                 aria-label={`${edit.title}: ${edit.tag}`}
               ></video>
             </div>
@@ -198,18 +199,6 @@ const ARCHIVE_STILLS = [
         });
         cards.forEach((card) => {
           card.hidden = filter !== "all" && card.dataset.category !== filter;
-        });
-      });
-    });
-
-    // Ensure playing one motion cut pauses the other
-    const motionVideos = Array.from(document.querySelectorAll<HTMLVideoElement>(".archive-motion video"));
-    motionVideos.forEach((video) => {
-      video.addEventListener("play", () => {
-        motionVideos.forEach((other) => {
-          if (other !== video && !other.paused) {
-            other.pause();
-          }
         });
       });
     });

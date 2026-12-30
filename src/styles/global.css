@@ -1952,6 +1952,7 @@ html.tx-active .page-transition {
   height: 100%;
   object-fit: cover;
   display: block;
+  pointer-events: none;
 }
 
 .video-play-fallback {
@@ -2138,11 +2139,17 @@ html.tx-active .page-transition {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1.25rem;
+  width: 100%;
+}
+
+.sectors-preview-head .section-heading {
+  flex: 1 1 auto;
+  text-wrap: normal;
 }
 
 .industries-stack {
-  margin: 2.75rem auto 0;
-  max-width: 820px;
+  margin: 2.75rem 0 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: clamp(2.25rem, 6vh, 3.75rem);
@@ -2754,6 +2761,7 @@ html.tx-active .page-transition {
   height: 100%;
   object-fit: cover;
   display: block;
+  pointer-events: none;
 }
 
 .motion-card-meta {
