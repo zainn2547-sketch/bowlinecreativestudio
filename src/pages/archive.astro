@@ -3,6 +3,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import CtaSection from "../components/CtaSection.astro";
 import { SOCIAL_LINKS } from "../data/site";
+
+const SELECTED_PHOTOS = [
+  { src: "/assets/car-bmw.jpg", alt: "BMW parked along tree-lined street at golden hour" },
+  { src: "/assets/car-mercedes-ext.jpg", alt: "Classic red Mercedes-Benz 280SL exterior shot" },
+  { src: "/assets/car-mercedes-int.jpg", alt: "Classic Mercedes-Benz wood dash and steering wheel interior" },
+  { src: "/assets/car-wrx.jpg", alt: "Orange WRX rolling motion shot" },
+];
 ---
 
 <BaseLayout
@@ -37,6 +44,22 @@ import { SOCIAL_LINKS } from "../data/site";
           </p>
           <a href="/contact" class="btn-gold">Ask about founding rates</a>
         </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="archive-gallery">
+    <div class="container scroll-rise">
+      <h2 class="section-heading">Selected photography</h2>
+      <p class="section-lead">
+        A look at recent automotive shoots while our first full-chain Calgary campaigns wrap.
+      </p>
+      <div class="gallery-grid">
+        {SELECTED_PHOTOS.map((photo) => (
+          <figure class="gallery-item">
+            <img src={photo.src} alt={photo.alt} loading="lazy" />
+          </figure>
+        ))}
       </div>
     </div>
   </section>
