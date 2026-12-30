@@ -17,9 +17,13 @@ import { SITE } from "../data/site";
 
   <nav class="industry-jump-bar" aria-label="Jump to an industry">
     <div class="container">
-      <div class="industry-jump-pills">
-        {INDUSTRIES.map((industry) => (
-          <a href={`#${industry.slug}`} class="industry-jump-pill">
+      <div class="industry-jump-pills" id="industryJumpPills">
+        {INDUSTRIES.map((industry, idx) => (
+          <a
+            href={`#${industry.slug}`}
+            class:list={["industry-jump-pill", idx === 0 && "is-active"]}
+            data-industry-tab={industry.slug}
+          >
             {industry.title}
           </a>
         ))}
@@ -74,8 +78,73 @@ import { SITE } from "../data/site";
 
   <CtaSection
     heading="Not in one of these lanes? Tell us what you are building."
-    copy="Send a short brief and we will outline how a structured content and Meta ads system can work for your market."
+    copy="Send a quick brief or email us directly. We reply within one business day."
     secondaryHref={SITE.directInquiryMailto}
     secondaryLabel="Email us directly"
   />
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-industry-tab]"));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>(".showcase-stack .showcase-card"));
+    const mobileMq = window.matchMedia("(max-width: 767px)");
+
+    const getInitialSlug = () => {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = (params.get("industry") || "").trim().toLowerCase();
+      const fromHash = window.location.hash.replace(/^#/, "").trim().toLowerCase();
+      const candidate = fromHash || fromQuery;
+      if (candidate && cards.some((c) => c.id === candidate)) {
+        return candidate;
+      }
+      return cards[0]?.id || "automotive";
+    };
+
+    let activeSlug = getInitialSlug();
+
+    const applyTabState = () => {
+      const isMobile = mobileMq.matches;
+      tabs.forEach((tab) => {
+        const isActive = tab.dataset.industryTab === activeSlug;
+        tab.classList.toggle("is-active", isMobile && isActive);
+        if (isMobile) {
+          tab.setAttribute("aria-pressed", isActive ? "true" : "false");
+        } else {
+          tab.removeAttribute("aria-pressed");
+        }
+      });
+
+      cards.forEach((card) => {
+        const shouldHide = isMobile && card.id !== activeSlug;
+        card.toggleAttribute("data-tab-hidden", shouldHide);
+        if (!shouldHide) {
+          card.classList.add("is-visible");
+        }
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", (e) => {
+        if (!mobileMq.matches) return;
+        e.preventDefault();
+        const slug = tab.dataset.industryTab;
+        if (!slug) return;
+        activeSlug = slug;
+        applyTabState();
+        if (history.replaceState) {
+          history.replaceState(null, "", `#${slug}`);
+        }
+      });
+    });
+
+    window.addEventListener("hashchange", () => {
+      const hashSlug = window.location.hash.replace(/^#/, "").trim().toLowerCase();
+      if (hashSlug && cards.some((c) => c.id === hashSlug)) {
+        activeSlug = hashSlug;
+        applyTabState();
+      }
+    });
+
+    mobileMq.addEventListener("change", applyTabState);
+    applyTabState();
+  </script>
 </BaseLayout>
