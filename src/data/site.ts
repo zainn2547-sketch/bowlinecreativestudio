@@ -16,8 +16,8 @@ export const SITE = {
   location: "Calgary, Alberta",
   email: "hello@bowlinecreative.ca",
   directEmail: "zain@bowlinecreative.ca",
-  /** Replace with your Cal.com or Calendly link whenever ready */
-  bookingUrl: "mailto:hello@bowlinecreative.ca?subject=15-Minute%20Discovery%20Call",
+  directInquiryMailto:
+    "mailto:hello@bowlinecreative.ca?subject=Project%20Inquiry%20%E2%80%94%20Bowline%20Creative%20Studio",
   favicon: "/favicon.svg",
   ogImage: "/assets/shoot.jpg",
   contactFormEndpoint: "/api/contact",
