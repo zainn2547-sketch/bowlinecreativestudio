@@ -6,14 +6,37 @@ const successWrap = document.getElementById("inquirySuccess");
 const errorEl = document.getElementById("inquiryError");
 const submitBtn = document.getElementById("inquirySubmitBtn") as HTMLButtonElement | null;
 const notesInput = document.getElementById("inquiryNotes") as HTMLTextAreaElement | null;
+const contextBadge = document.getElementById("inquiryContextBadge");
 
-// Pre-fill industry context cleanly if arriving from /industries?industry=[slug]
-if (notesInput && !notesInput.value) {
-  const params = new URLSearchParams(window.location.search);
-  const industry = (params.get("industry") || "").trim();
-  if (industry) {
-    const formatted = industry.replace(/-/g, " ");
-    notesInput.placeholder = `Tell us about your ${formatted} business, goals, and timeline`;
+const SERVICE_SLUG_MAP: Record<string, string> = {
+  "one-off": "One-Off Campaign Shoot",
+  monthly: "Monthly Content & Social",
+  "full-funnel": "Full-Funnel Content + Meta Ads",
+};
+
+// Pre-select service tier and/or note industry when arriving from /services or /industries
+const initialParams = new URLSearchParams(window.location.search);
+const serviceSlug = (initialParams.get("service") || "").trim().toLowerCase();
+const matchedService = SERVICE_SLUG_MAP[serviceSlug];
+
+if (matchedService && inquiryForm) {
+  const radio = inquiryForm.querySelector<HTMLInputElement>(
+    `input[name="service"][value="${CSS.escape(matchedService)}"]`
+  );
+  if (radio) radio.checked = true;
+}
+
+const initialIndustry = (initialParams.get("industry") || "").trim();
+if (initialIndustry) {
+  const formatted = initialIndustry
+    .replace(/-/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+  if (notesInput && !notesInput.value) {
+    notesInput.placeholder = `Tell us about your ${formatted.toLowerCase()} business, goals, and timeline`;
+  }
+  if (contextBadge) {
+    contextBadge.textContent = `Industry focus: ${formatted}`;
+    contextBadge.hidden = false;
   }
 }
 

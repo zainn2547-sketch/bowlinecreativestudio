@@ -2,7 +2,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BrandRibbon from "../components/BrandRibbon.astro";
 import CtaSection from "../components/CtaSection.astro";
-import { PROCESS_STEPS } from "../data/process";
 import { INDUSTRIES } from "../data/industries";
 import { SITE } from "../data/site";
 
@@ -111,35 +110,15 @@ const MONTHLY_DELIVERABLES = [
     </div>
   </section>
 
-  <!-- 4. The 6-Step Process (2x3 Grid) -->
-  <section class="process-grid-band">
-    <div class="container scroll-rise">
-      <div class="process-teaser-head">
-        <div>
-          <h2 class="section-heading light">Six steps, start to finish</h2>
-          <p class="section-lead light-muted">
-            One connected sequence from first brief to paid ads, so nothing gets handed off.
-          </p>
-        </div>
-        <a href="/services" class="btn-gold">Explore services</a>
-      </div>
-
-      <ol class="process-cards-grid">
-        {PROCESS_STEPS.map((step) => (
-          <li class="process-card">
-            <span class="teaser-num">{step.number}</span>
-            <h3>{step.title}</h3>
-            <p>{step.description}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- 5. Deliverables Strip ("What a Typical Month Looks Like") -->
+  <!-- 4. Deliverables Strip ("What a Typical Month Looks Like") -->
   <section class="deliverables-strip">
     <div class="container scroll-rise">
-      <h2 class="deliverables-strip-heading">What a typical month looks like</h2>
+      <div class="deliverables-strip-head">
+        <h2 class="deliverables-strip-heading">What a typical month looks like</h2>
+        <a href="/services" class="inline-action deliverables-roadmap-link">
+          See our full 6-step roadmap
+        </a>
+      </div>
       <div class="deliverables-strip-grid">
         {MONTHLY_DELIVERABLES.map((item) => (
           <div class="deliverables-strip-item">

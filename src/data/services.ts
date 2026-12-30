@@ -1,11 +1,11 @@
 export interface EngagementTier {
+  slug: string;
   title: string;
   tag?: string;
   recommended?: boolean;
   summary: string;
   bullets: string[];
-  mediaSrc?: string;
-  mediaAlt?: string;
+  ctaLabel: string;
 }
 
 export interface ServiceFaq {
@@ -15,6 +15,7 @@ export interface ServiceFaq {
 
 export const ENGAGEMENT_TIERS: EngagementTier[] = [
   {
+    slug: "one-off",
     title: "One-Off Campaign Shoot",
     tag: "Launches & flagship listings",
     summary:
@@ -24,10 +25,10 @@ export const ENGAGEMENT_TIERS: EngagementTier[] = [
       "Half-day or full-day on-site shoot in Calgary",
       "3 to 5 edited, colour-graded deliverables ready to post",
     ],
-    mediaSrc: "/assets/shoot.webp",
-    mediaAlt: "Cinema camera rig prepared for a commercial shoot",
+    ctaLabel: "Inquire about a campaign shoot",
   },
   {
+    slug: "monthly",
     title: "Monthly Content & Social Retainer",
     tag: "Consistent local visibility",
     summary:
@@ -37,10 +38,10 @@ export const ENGAGEMENT_TIERS: EngagementTier[] = [
       "8 to 12 edited, captioned 9:16 vertical videos",
       "Full posting schedule and monthly analytics report",
     ],
-    mediaSrc: "/assets/monthly.webp",
-    mediaAlt: "Video editing timeline and colour grading suite",
+    ctaLabel: "Start monthly content",
   },
   {
+    slug: "full-funnel",
     title: "Full-Funnel Content + Meta Ads",
     tag: "Recommended",
     recommended: true,
@@ -51,8 +52,7 @@ export const ENGAGEMENT_TIERS: EngagementTier[] = [
       "Local Meta ad setup, audience targeting, and creative testing",
       "Monthly lead-flow and return-on-spend reporting",
     ],
-    mediaSrc: "/assets/full.webp",
-    mediaAlt: "Campaign analytics and paid social performance review",
+    ctaLabel: "Start full-funnel ads",
   },
 ];
 

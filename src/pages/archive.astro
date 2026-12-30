@@ -100,9 +100,9 @@ const ARCHIVE_STILLS = [
   },
   {
     src: "/assets/strip-4753.webp",
-    alt: "Selected photography from Bowline Creative Studio",
-    caption: "Natural Light Location Study",
-    category: "automotive",
+    alt: "Guest speaker presenting to a seated audience during a community workshop in Calgary",
+    caption: "Workshop & Event Coverage",
+    category: "events",
   },
 ];
 ---
@@ -133,10 +133,10 @@ const ARCHIVE_STILLS = [
               <video
                 src={edit.src}
                 poster={edit.poster}
-                autoplay
                 muted
                 loop
                 playsinline
+                controls
                 preload="metadata"
                 aria-label={`${edit.title}: ${edit.tag}`}
               ></video>
@@ -197,6 +197,18 @@ const ARCHIVE_STILLS = [
         });
         cards.forEach((card) => {
           card.hidden = filter !== "all" && card.dataset.category !== filter;
+        });
+      });
+    });
+
+    // Ensure playing one motion cut pauses the other
+    const motionVideos = Array.from(document.querySelectorAll<HTMLVideoElement>(".archive-motion video"));
+    motionVideos.forEach((video) => {
+      video.addEventListener("play", () => {
+        motionVideos.forEach((other) => {
+          if (other !== video && !other.paused) {
+            other.pause();
+          }
         });
       });
     });

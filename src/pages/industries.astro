@@ -29,10 +29,9 @@ import { SITE } from "../data/site";
                 <p class="industry-label">The bottleneck</p>
                 <p>{industry.bottleneck}</p>
 
-                <details class="mobile-more" open>
+                <details class="mobile-more mobile-more--industry" open>
                   <summary>What we would shoot first</summary>
                   <div class="mobile-more-body">
-                    <p class="industry-label industry-label--desktop">What we would shoot first</p>
                     <ul class="shoot-first-list">
                       {industry.shootFirst.map((concept) => (
                         <li>{concept}</li>

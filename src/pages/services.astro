@@ -53,17 +53,12 @@ const faqSchema = {
       <div class="engagement-grid">
         {ENGAGEMENT_TIERS.map((tier) => (
           <article class:list={["engagement-card", tier.recommended && "engagement-card--recommended"]}>
-            {tier.mediaSrc && (
-              <div class="media-slot">
-                <img src={tier.mediaSrc} alt={tier.mediaAlt ?? tier.title} loading="lazy" decoding="async" />
-                {tier.tag && (
-                  <span class:list={["tier-badge", tier.recommended && "tier-badge--gold"]}>
-                    {tier.tag}
-                  </span>
-                )}
-              </div>
-            )}
             <div class="engagement-body">
+              {tier.tag && (
+                <span class:list={["tier-badge", tier.recommended ? "tier-badge--gold" : "tier-badge--subtle"]}>
+                  {tier.tag}
+                </span>
+              )}
               <h3>{tier.title}</h3>
               <p>{tier.summary}</p>
               <ul class="tier-bullets">
@@ -71,6 +66,12 @@ const faqSchema = {
                   <li>{bullet}</li>
                 ))}
               </ul>
+              <a
+                href={`/contact?service=${tier.slug}`}
+                class:list={[tier.recommended ? "btn-gold" : "btn-primary", "tier-cta"]}
+              >
+                {tier.ctaLabel}
+              </a>
             </div>
           </article>
         ))}
