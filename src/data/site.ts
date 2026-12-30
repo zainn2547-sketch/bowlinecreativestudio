@@ -12,10 +12,12 @@ export interface SocialLink {
 
 export const SITE = {
   name: "Bowline Creative Studio",
+  url: "https://bowlinecreative.ca",
   location: "Calgary, Alberta",
   email: "hello@bowlinecreative.ca",
   directEmail: "zain@bowlinecreative.ca",
   favicon: "/assets/logo.svg.svg",
+  ogImage: "/assets/shoot.jpg",
   /** Set this later when wiring Cloudflare Pages/Workers form handling */
   contactFormEndpoint: "",
 } as const;
