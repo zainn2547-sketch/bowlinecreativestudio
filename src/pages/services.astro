@@ -61,9 +61,9 @@ const faqSchema = {
               )}
               <h3>{tier.title}</h3>
               <p>{tier.summary}</p>
-              <details class="mobile-more mobile-more--tier" open>
+              <details class="roadmap-dropdown roadmap-dropdown--light">
                 <summary>What's included</summary>
-                <div class="mobile-more-body">
+                <div class="roadmap-dropdown-body">
                   <ul class="tier-bullets">
                     {tier.bullets.map((bullet) => (
                       <li>{bullet}</li>
@@ -93,10 +93,15 @@ const faqSchema = {
 
         <div class="callout-box callout-box--light">
           <h3>Meta ad spend transparency</h3>
-          <p>
-            Ad spend is paid directly by you to Meta with zero markup. Our fee
-            covers creative production, campaign management, and reporting.
-          </p>
+          <details class="roadmap-dropdown roadmap-dropdown--light">
+            <summary>Learn more</summary>
+            <div class="roadmap-dropdown-body">
+              <p>
+                Ad spend is paid directly by you to Meta with zero markup. Our fee
+                covers creative production, campaign management, and reporting.
+              </p>
+            </div>
+          </details>
         </div>
       </div>
     </div>

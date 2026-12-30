@@ -138,3 +138,46 @@ if (ambientVideos.length > 0 && !prefersReducedMotion) {
     ambientVideos.forEach((video) => tryPlay(video));
   }
 }
+
+// 6. Scroll-driven depth for homepage stacking industry cards
+const stackCards = Array.from(document.querySelectorAll<HTMLElement>(".industry-stack-card"));
+if (stackCards.length > 1 && !prefersReducedMotion) {
+  let stackRaf = 0;
+
+  const updateStackDepth = () => {
+    stackRaf = 0;
+    const vh = window.innerHeight || 800;
+
+    for (let i = 0; i < stackCards.length; i++) {
+      const card = stackCards[i];
+      const next = stackCards[i + 1];
+      if (!next) {
+        card.style.transform = "";
+        card.style.filter = "";
+        continue;
+      }
+
+      const cardRect = card.getBoundingClientRect();
+      const nextRect = next.getBoundingClientRect();
+      const overlapStart = cardRect.bottom + vh * 0.12;
+      const overlapEnd = cardRect.top + 16;
+      const progress = Math.max(
+        0,
+        Math.min(1, (overlapStart - nextRect.top) / Math.max(1, overlapStart - overlapEnd))
+      );
+
+      const scale = 1 - progress * 0.045;
+      const brightness = 1 - progress * 0.06;
+      card.style.transform = `scale(${scale.toFixed(4)})`;
+      card.style.filter = `brightness(${brightness.toFixed(3)})`;
+    }
+  };
+
+  const requestStackUpdate = () => {
+    if (!stackRaf) stackRaf = window.requestAnimationFrame(updateStackDepth);
+  };
+
+  window.addEventListener("scroll", requestStackUpdate, { passive: true });
+  window.addEventListener("resize", requestStackUpdate, { passive: true });
+  updateStackDepth();
+}

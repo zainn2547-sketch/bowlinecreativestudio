@@ -132,17 +132,25 @@ const MONTHLY_DELIVERABLES = [
     </div>
   </section>
 
-  <!-- 6. Industries Preview (All 5 Existing Industries) -->
+  <!-- 5. Industries Preview (Scroll-Driven Stacking Cards) -->
   <section class="sectors-band" id="sectorsBand">
-    <div class="container scroll-rise">
-      <div class="sectors-preview-head">
+    <div class="container">
+      <div class="sectors-preview-head scroll-rise">
         <h2 class="section-heading">One system, built for high-ticket local businesses.</h2>
         <a href="/industries" class="inline-action">See all industries</a>
       </div>
 
-      <div class="industries-preview-grid">
-        {INDUSTRIES.map((ind) => (
-          <a href={`/industries#${ind.slug}`} class="industry-preview-card">
+      <div class="industries-stack" id="industriesStack">
+        {INDUSTRIES.map((ind, idx) => (
+          <a
+            href={`/industries#${ind.slug}`}
+            class="industry-stack-card"
+            style={`--stack-i: ${idx};`}
+          >
+            <div class="industry-stack-top">
+              <span class="industry-stack-num">{String(idx + 1).padStart(2, "0")}</span>
+              <span class="industry-stack-cta">Explore {ind.title.toLowerCase()} &rarr;</span>
+            </div>
             <h3>{ind.title}</h3>
             <p>{ind.previewAngle}</p>
           </a>
