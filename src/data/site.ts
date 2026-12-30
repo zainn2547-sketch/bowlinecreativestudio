@@ -16,7 +16,7 @@ export const SITE = {
   location: "Calgary, Alberta",
   email: "hello@bowlinecreative.ca",
   directEmail: "zain@bowlinecreative.ca",
-  favicon: "/assets/logo.svg.svg",
+  favicon: "/favicon.svg",
   ogImage: "/assets/shoot.jpg",
   /** Set this later when wiring Cloudflare Pages/Workers form handling */
   contactFormEndpoint: "",
