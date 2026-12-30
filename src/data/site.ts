@@ -19,7 +19,7 @@ export const SITE = {
   favicon: "/favicon.svg",
   ogImage: "/assets/shoot.jpg",
   /** Set this later when wiring Cloudflare Pages/Workers form handling */
-  contactFormEndpoint: "",
+  contactFormEndpoint: "/api/contact",
 } as const;
 
 export const NAV_LINKS: NavLink[] = [

@@ -60,25 +60,28 @@ import { SITE } from "../data/site";
               <span>Project description</span>
               <textarea name="notes" rows="4" placeholder="Tell us about your project, goals, and timeline" required></textarea>
             </label>
-            <button class="btn-gold btn-full" type="submit">Get in touch</button>
+            <input
+              type="text"
+              name="website"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+              style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0;"
+            />
+            <p id="inquiryError" class="inquiry-error" role="alert" hidden></p>
+            <button class="btn-gold btn-full" id="inquirySubmitBtn" type="submit">Get in touch</button>
           </form>
         </div>
 
         <div id="inquirySuccess" class="inquiry-success" hidden>
-          <h2>Inquiry ready</h2>
+          <h2>Message sent</h2>
           <p class="dialog-sub">
-            Your details are copied to your clipboard. Open your email app below to
-            send them straight to {SITE.email}.
+            Thanks for reaching out. We received your project inquiry and will follow up
+            by email or phone shortly.
           </p>
           <div class="success-actions">
-            <a class="btn-gold btn-full" id="mailtoBtn" href={`mailto:${SITE.email}`}>
-              Email {SITE.email}
-            </a>
-            <button class="btn-ghost-light btn-full" id="copyAgainBtn" type="button">
-              Copy inquiry again
-            </button>
             <button class="btn-ghost-light btn-full" id="newInquiryBtn" type="button">
-              Submit another inquiry
+              Send another inquiry
             </button>
           </div>
         </div>
