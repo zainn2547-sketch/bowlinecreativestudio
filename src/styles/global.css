@@ -422,7 +422,6 @@ button {
 }
 
 .gallery-grid {
-  margin-top: 2.25rem;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem;
@@ -433,7 +432,6 @@ button {
   aspect-ratio: 4 / 3;
   border-radius: 6px;
   overflow: hidden;
-  border: 1px solid var(--rule);
   background: var(--harbor);
 }
 
@@ -1179,6 +1177,34 @@ html.intro-complete .intro-hero-layer {
   max-width: 44ch;
 }
 
+/* Optional alternating photography filling the opposite roadmap column (homepage) */
+.step-media {
+  grid-row: 1;
+  width: calc(100% - 1.5rem);
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--rule-dark);
+  background: #042035;
+}
+
+.step.left .step-media {
+  grid-column: 2;
+  justify-self: end;
+}
+
+.step.right .step-media {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.step-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .step-body h3 {
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 2.5vw, 2rem);
@@ -1668,6 +1694,16 @@ html.tx-active .page-transition {
     text-align: left;
     justify-self: start;
     max-width: 56ch;
+  }
+
+  .step-media,
+  .step.left .step-media,
+  .step.right .step-media {
+    grid-row: auto;
+    grid-column: 1;
+    justify-self: stretch;
+    width: 100%;
+    margin: 1.25rem 0 0;
   }
 
   .nav-cta-mobile {

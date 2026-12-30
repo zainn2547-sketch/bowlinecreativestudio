@@ -5,8 +5,12 @@ import CtaSection from "../components/CtaSection.astro";
 import { SOCIAL_LINKS } from "../data/site";
 
 const SELECTED_PHOTOS = [
+  { src: "/assets/car-parkade.jpg", alt: "Car photographed on downtown Calgary parkade at golden hour" },
+  { src: "/assets/roadmap-cw.jpg", alt: "Event coverage from CW2025" },
   { src: "/assets/car-bmw.jpg", alt: "BMW parked along tree-lined street at golden hour" },
+  { src: "/assets/roadmap-lotus.jpg", alt: "Lotus steering wheel interior detail" },
   { src: "/assets/car-mercedes-ext.jpg", alt: "Classic red Mercedes-Benz 280SL exterior shot" },
+  { src: "/assets/roadmap-rs5.jpg", alt: "Audi RS5 automotive detail" },
   { src: "/assets/car-mercedes-int.jpg", alt: "Classic Mercedes-Benz wood dash and steering wheel interior" },
   { src: "/assets/car-wrx.jpg", alt: "Orange WRX rolling motion shot" },
 ];
@@ -50,10 +54,6 @@ const SELECTED_PHOTOS = [
 
   <section class="archive-gallery">
     <div class="container scroll-rise">
-      <h2 class="section-heading">Selected photography</h2>
-      <p class="section-lead">
-        A look at recent automotive shoots while our first full-chain Calgary campaigns wrap.
-      </p>
       <div class="gallery-grid">
         {SELECTED_PHOTOS.map((photo) => (
           <figure class="gallery-item">
@@ -61,26 +61,6 @@ const SELECTED_PHOTOS = [
           </figure>
         ))}
       </div>
-    </div>
-  </section>
-
-  <section class="engagements">
-    <div class="container scroll-rise">
-      <h2 class="section-heading">What gets added here</h2>
-      <ul class="index-list">
-        <li class="index-row">
-          <h3>Client films and reels</h3>
-          <p>Brand videos, short-form edits, and campaign creative shot across Calgary.</p>
-        </li>
-        <li class="index-row">
-          <h3>Before and after results</h3>
-          <p>Real notes on reach, retention, and ad performance from live campaigns.</p>
-        </li>
-        <li class="index-row">
-          <h3>Behind the scenes</h3>
-          <p>Ongoing shoots, edits, and studio updates at @bowlinecreatives.</p>
-        </li>
-      </ul>
     </div>
   </section>
 

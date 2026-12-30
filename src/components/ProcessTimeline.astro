@@ -1,13 +1,19 @@
 ---
 import { PROCESS_STEPS } from "../data/process";
 
+interface StepPhoto {
+  src: string;
+  alt: string;
+}
+
 interface Props {
   heading: string;
   lead: string;
   showFooterCta?: boolean;
+  stepPhotos?: Record<string, StepPhoto>;
 }
 
-const { heading, lead, showFooterCta = false } = Astro.props;
+const { heading, lead, showFooterCta = false, stepPhotos = {} } = Astro.props;
 const windingPath =
   "M 500 0 C 500 90, 620 110, 600 200 C 580 290, 380 310, 400 400 C 420 490, 620 510, 600 600 C 580 690, 380 710, 400 800 C 420 890, 620 910, 600 1000 C 580 1090, 500 1120, 500 1200";
 ---
@@ -25,23 +31,31 @@ const windingPath =
         <path id="timelinePath" d={windingPath} stroke="#CD8F00" stroke-width="2.8" stroke-linecap="round"></path>
       </svg>
 
-      {PROCESS_STEPS.map((step) => (
-        <article class={`step ${step.side} scroll-rise`} data-step={step.number}>
-          <div class="step-node">{step.number}</div>
-          <div class="step-body">
-            <h3>{step.title}</h3>
-            <p>{step.description}</p>
-            <details class="step-details">
-              <summary>Deliverables</summary>
-              <ul>
-                {step.deliverables.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </details>
-          </div>
-        </article>
-      ))}
+      {PROCESS_STEPS.map((step) => {
+        const photo = stepPhotos[step.number];
+        return (
+          <article class={`step ${step.side} scroll-rise`} data-step={step.number}>
+            <div class="step-node">{step.number}</div>
+            <div class="step-body">
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+              <details class="step-details">
+                <summary>Deliverables</summary>
+                <ul>
+                  {step.deliverables.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </details>
+            </div>
+            {photo && (
+              <figure class="step-media">
+                <img src={photo.src} alt={photo.alt} loading="lazy" />
+              </figure>
+            )}
+          </article>
+        );
+      })}
     </div>
 
     {showFooterCta && (
