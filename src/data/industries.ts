@@ -13,7 +13,7 @@ export const INDUSTRIES: IndustryShowcase[] = [
   {
     title: "Automotive",
     description:
-      "Dealerships, detailers, wrap shops, performance garages, and private collections. Built to increase views, reach local buyers, and bring more people into the bay or showroom.",
+      "Dealerships, detailers, wrap shops, and garages looking to reach local buyers and book more bays.",
     deliverables: "Inventory reels, shop features, delivery videos, Meta lead ads",
     placeholderLabel: "Automotive media coming soon",
     mediaSrc: "/assets/automotive.jpg",
@@ -22,7 +22,7 @@ export const INDUSTRIES: IndustryShowcase[] = [
   {
     title: "Industrial",
     description:
-      "Construction sites, trades, fleets, crews, and heavy equipment. Marketing content shot safely on location to grow trust, attract bids, and help strong companies hire better.",
+      "Construction, trades, fleets, and heavy equipment filmed on location to win bids and recruit stronger crews.",
     deliverables: "Project recaps, crew profiles, recruiting videos, local ad campaigns",
     placeholderLabel: "Industrial media coming soon",
     flip: true,
@@ -32,7 +32,7 @@ export const INDUSTRIES: IndustryShowcase[] = [
   {
     title: "Real estate",
     description:
-      "Residential and commercial listings, custom builds, showhomes, and renovations. Content built to widen listing reach, grow agent visibility, and generate real buyer inquiries.",
+      "Residential, commercial, and custom builds shot to widen listing reach and bring in buyer inquiries.",
     deliverables: "Property walkthroughs, agent brand content, builder series, Meta ads",
     placeholderLabel: "Real estate media coming soon",
     mediaSrc: "/assets/realestate.jpg",
@@ -41,7 +41,7 @@ export const INDUSTRIES: IndustryShowcase[] = [
   {
     title: "Business",
     description:
-      "Company commercials, corporate events, founder stories, and consistent social content focused on expanding organic reach and turning attention into booked calls and sales.",
+      "Brand films, events, and ongoing social content built to grow reach and turn attention into sales.",
     deliverables: "Brand films, event recaps, monthly retainers, full-funnel Meta ads",
     placeholderLabel: "Business media coming soon",
     flip: true,
@@ -51,7 +51,7 @@ export const INDUSTRIES: IndustryShowcase[] = [
   {
     title: "Institutional",
     description:
-      "Strategic video and social distribution for schools, post-secondary programs, and community organizations aiming to reach prospective students, families, and stakeholders.",
+      "Video and social campaigns for schools, programs, and organizations reaching students and families.",
     deliverables: "Program highlights, campus tours, student stories, event recaps",
     placeholderLabel: "Institutional media coming soon",
     mediaSrc: "/assets/institutional.jpg",

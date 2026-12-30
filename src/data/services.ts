@@ -13,7 +13,7 @@ export const ENGAGEMENT_TIERS: EngagementTier[] = [
   {
     title: "Single project",
     description:
-      "One shoot day with ideation, filming, and a batch of platform-ready edits for a launch, listing, event, or brand push.",
+      "One shoot day with planning, filming, and platform-ready edits for a launch, listing, or event.",
     ctaLabel: "Plan a shoot",
     ctaHref: "/contact",
     placeholderLabel: "Photo coming soon",
@@ -23,7 +23,7 @@ export const ENGAGEMENT_TIERS: EngagementTier[] = [
   {
     title: "Monthly content",
     description:
-      "Recurring shoots paired with editing, posting, and monthly analytics reviews to keep your reach climbing week after week.",
+      "Recurring shoots, editing, posting, and monthly analytics to keep your reach climbing.",
     ctaLabel: "Discuss a retainer",
     ctaHref: "/contact",
     placeholderLabel: "Photo coming soon",
@@ -33,7 +33,7 @@ export const ENGAGEMENT_TIERS: EngagementTier[] = [
   {
     title: "Full chain with ads",
     description:
-      "All six steps combined: strategy, production, social deployment, reporting, and Meta ad campaigns built straight from our shoots.",
+      "All six steps combined: strategy, shoots, social management, reporting, and paid Meta ads.",
     ctaLabel: "Build a campaign",
     ctaHref: "/contact",
     placeholderLabel: "Photo coming soon",

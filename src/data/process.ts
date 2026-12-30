@@ -12,7 +12,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     side: "left",
     title: "Ideation",
     description:
-      "Planning happens before a camera leaves the bag. We align on your goal, who you are speaking to, and the ideas worth filming so shoot day stays focused.",
+      "We lock in your goal, audience, and concepts before shoot day so every frame has a purpose.",
     deliverables: [
       "Creative brief and campaign angle",
       "Shot list and location plan",
@@ -25,7 +25,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     side: "right",
     title: "Filming",
     description:
-      "On-location video production fitted to your space, whether that is a dealership floor, an active job site, a listing, or a storefront in Calgary.",
+      "On-location production tailored to your space, from dealership bays and job sites to listings and storefronts.",
     deliverables: [
       "4K video capture",
       "Clean audio and lighting",
@@ -38,7 +38,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     side: "left",
     title: "Editing",
     description:
-      "Colour, sound, and pacing cut for the screen people actually watch on. A horizontal brand video and a vertical Reel are built as separate edits.",
+      "Colour, sound, and pacing cut natively for each platform, never recycled crops.",
     deliverables: [
       "Native vertical and horizontal edits",
       "Colour grading",
@@ -51,7 +51,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     side: "right",
     title: "Deployment and social management",
     description:
-      "We schedule the posts, write the captions, and keep your accounts active when your week fills up, so footage does not end up forgotten on a drive.",
+      "We write captions, schedule posts, and keep your feeds consistent so footage never sits on a drive.",
     deliverables: [
       "Monthly posting calendar",
       "Caption writing and publishing",
@@ -64,7 +64,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     side: "left",
     title: "Analytic breakdowns",
     description:
-      "Monthly reviews in plain English. What went out, what people actually watched, what sparked inquiries, and what we are changing next month.",
+      "Plain-English monthly reviews covering reach, retention, inquiries, and what we adjust next.",
     deliverables: [
       "Reach and retention summary",
       "Breakdown of top-performing concepts",
@@ -77,7 +77,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     side: "right",
     title: "Paid Meta ads",
     description:
-      "The same studio that planned and shot the creative turns it into targeted campaigns on Instagram and Facebook, keeping message and visuals aligned.",
+      "Targeted Instagram and Facebook campaigns built directly from our shoots to turn views into leads.",
     deliverables: [
       "Campaign setup and local targeting",
       "Multiple ad variations from one shoot",
