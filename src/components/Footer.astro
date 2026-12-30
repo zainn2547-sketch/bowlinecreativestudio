@@ -6,13 +6,30 @@ const currentYear = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>© <span id="year">{currentYear}</span> {SITE.name}, {SITE.location}</p>
+    <div class="footer-meta">
+      <p>© <span id="year">{currentYear}</span> {SITE.name}, {SITE.location}</p>
+      <a class="footer-email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </div>
     <nav aria-label="Footer navigation">
       {NAV_LINKS.map((link) => (
         <a href={link.href}>{link.footerLabel}</a>
       ))}
+      <a href="/privacy">Privacy Policy</a>
       {SOCIAL_LINKS.map((social) => (
-        <a href={social.url} target="_blank" rel="noopener noreferrer">{social.label}</a>
+        <a
+          href={social.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-social"
+          aria-label={`${social.label} ${social.handle}`}
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+          <span>{social.handle}</span>
+        </a>
       ))}
     </nav>
   </div>

@@ -1,66 +1,118 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import IntroStage from "../components/IntroStage.astro";
-import Marquee from "../components/Marquee.astro";
+import BrandRibbon from "../components/BrandRibbon.astro";
 import CtaSection from "../components/CtaSection.astro";
 import { PROCESS_STEPS } from "../data/process";
+import { INDUSTRIES } from "../data/industries";
+import { SITE } from "../data/site";
 
-const STRIP_PHOTOS = [
-  { src: "/assets/car-parkade.jpg", alt: "Car photographed on downtown Calgary parkade at golden hour" },
-  { src: "/assets/cw-stage.jpg", alt: "Speaker on stage during CW2025 event coverage" },
-  { src: "/assets/bmw-yellow-drl.jpg", alt: "White BMW rolling motion shot with yellow daytime running lights" },
-  { src: "/assets/cw-art.jpg", alt: "Painting featured during CW2025 event coverage" },
-  { src: "/assets/bmw-temple.jpg", alt: "BMW parked in front of golden stone architecture in Calgary" },
-  { src: "/assets/roadmap-cw.jpg", alt: "Event coverage from CW2025" },
-  { src: "/assets/car-mercedes-ext.jpg", alt: "Classic red Mercedes-Benz 280SL exterior shot" },
-  { src: "/assets/strip-4753.jpg", alt: "Selected photography from Bowline Creative Studio" },
-  { src: "/assets/bmw-trio.jpg", alt: "Three BMWs lined up outside a modern building" },
+const CRAFT_STILLS = [
+  {
+    src: "/assets/bmw-yellow-drl.webp",
+    alt: "White BMW captured in a rolling motion shot with yellow daytime running lights",
+    caption: "Rolling Motion & Colour Grade",
+  },
+  {
+    src: "/assets/roadmap-cw.webp",
+    alt: "Stage speaker and live auction moment during CW2025 event coverage",
+    caption: "Live Event Coverage: CW2025",
+  },
+  {
+    src: "/assets/car-parkade.webp",
+    alt: "Vehicle photographed on a downtown Calgary parkade at golden hour",
+    caption: "Golden-Hour Commercial Lighting",
+  },
+  {
+    src: "/assets/cw-art.webp",
+    alt: "Editorial detail framing of artwork displayed at CW2025",
+    caption: "Editorial & Detail Framing",
+  },
+];
+
+const MONTHLY_DELIVERABLES = [
+  {
+    label: "1 Shoot Day",
+    detail: "On-site filming at your shop, lot, or job site.",
+  },
+  {
+    label: "8 to 12 Vertical Videos",
+    detail: "Edited, colour-graded, and captioned for 9:16.",
+  },
+  {
+    label: "Full Posting Schedule",
+    detail: "Published consistently across your channels.",
+  },
+  {
+    label: "Meta Ads & Monthly Report",
+    detail: "Paid local distribution and clear performance tracking.",
+  },
 ];
 ---
 
 <BaseLayout
-  title="Bowline Creative Studio | Calgary Video Production and Social Media"
-  description="Bowline Creative Studio is a Calgary production studio handling ideation, filming, editing, social media management, analytics, and Meta ads under one roof."
-  intro={true}
+  title="Bowline Creative Studio | Commercial Video, Social & Meta Ads in Calgary"
+  description="Commercial video production, social media management, and Meta ads for Calgary businesses. Strategy, filming, editing, publishing, and paid ads under one roof."
 >
-  <IntroStage />
-  <Marquee />
-
-  <!-- Intro -->
-  <section class="intro">
-    <div class="container intro-grid">
-      <h2 class="section-heading scroll-rise">One studio handles the whole chain.</h2>
-      <div class="intro-copy scroll-rise">
-        <p>
-          Most production companies shoot the video and move on. We stay through
-          editing, posting, analytics, and paid ads so your content actually drives
-          views, reach, and new business.
-        </p>
+  <!-- 1. Immediate Above-the-Fold Hero (No Scroll Gate) -->
+  <section class="home-hero" id="top">
+    <BrandRibbon variant="hero" />
+    <div class="container home-hero-inner">
+      <p class="hero-eyebrow">BOWLINE CREATIVE STUDIO · CALGARY, AB</p>
+      <h1 class="hero-title home-hero-title">
+        Commercial video, social, and Meta ads for Calgary businesses.
+      </h1>
+      <p class="hero-lead">
+        Most production companies shoot the video and disappear. We handle
+        strategy, filming, editing, publishing, and paid ads under one roof so
+        your content actually drives leads.
+      </p>
+      <div class="hero-actions">
+        <a href="/contact" class="btn-primary btn-lg">Start a project</a>
+        <a href="/services" class="btn-quiet btn-lg">Explore services</a>
       </div>
     </div>
   </section>
 
-  <!-- Animated visual photo strip (excludes /industries photos) -->
-  <section class="photo-strip" aria-label="Selected photography">
-    <div class="photo-strip-track">
-      <div class="photo-strip-group">
-        {STRIP_PHOTOS.map((photo) => (
-          <figure class="photo-strip-item">
-            <img src={photo.src} alt={photo.alt} loading="eager" decoding="async" />
-          </figure>
-        ))}
+  <!-- 2. Motion Showcase (Personal Project Video) -->
+  <section class="motion-showcase" aria-label="Selected motion reel">
+    <div class="container scroll-rise">
+      <div class="motion-frame">
+        <video
+          src="/assets/reel-home.mp4"
+          poster="/assets/reel-home-poster.webp"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="Selected motion reel showcasing pacing, lighting, and colour grading"
+        ></video>
       </div>
-      <div class="photo-strip-group" aria-hidden="true">
-        {STRIP_PHOTOS.map((photo) => (
-          <figure class="photo-strip-item">
-            <img src={photo.src} alt="" loading="eager" decoding="async" />
+      <div class="motion-caption">
+        <span>Selected motion cut: lighting, pacing, and colour grading</span>
+        <a href="/archive" class="inline-action">Watch full archive</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Curated Craft Grid (4 Stills, 50/50 Automotive + Event) -->
+  <section class="craft-section">
+    <div class="container scroll-rise">
+      <div class="craft-grid">
+        {CRAFT_STILLS.map((item) => (
+          <figure class="craft-card">
+            <div class="craft-media">
+              <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+            </div>
+            <figcaption>{item.caption}</figcaption>
           </figure>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="process-teaser">
+  <!-- 4. The 6-Step Process (2x3 Grid) -->
+  <section class="process-grid-band">
     <div class="container scroll-rise">
       <div class="process-teaser-head">
         <div>
@@ -69,100 +121,83 @@ const STRIP_PHOTOS = [
             One connected sequence from first brief to paid ads, so nothing gets handed off.
           </p>
         </div>
-        <a href="/services" class="btn-gold">Explore our process</a>
+        <a href="/services" class="btn-gold">Explore services</a>
       </div>
 
-      <ol class="process-teaser-grid">
+      <ol class="process-cards-grid">
         {PROCESS_STEPS.map((step) => (
-          <li>
+          <li class="process-card">
             <span class="teaser-num">{step.number}</span>
-            <span class="teaser-title">{step.title}</span>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <!-- Concise band pointing to /industries with scroll-drawn river outline behind it -->
-  <section class="sectors-band" id="sectorsBand">
-    <svg class="sectors-bg-ribbon" viewBox="0 0 5000 5000" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
-      <g transform="matrix(1.772165,0,0,1.772165,-1635.865929,-2888.933929)">
-        <path
-          class="sectors-river-draw"
-          d="M923.089,4460.823C1884.486,4253.79 2985.765,3841.384 2953.658,3454.492C2938.287,3269.28 2872.307,3203.237 2594.331,3113.212C2322.937,3025.319 1629.648,2798.602 1622.805,2529.582C1618.293,2352.224 2218.305,2157.026 2074.162,1957.759C1993.757,1846.606 1397.494,1656.823 978.553,1601.551"
-          style="fill:none;stroke:#CD8F00;stroke-width:26px;stroke-linecap:round;stroke-linejoin:round;"
-        ></path>
-      </g>
-      <g transform="matrix(1.102769,0,0,1.102769,240.902448,-225.828897)">
-        <g transform="matrix(1.772165,0,0,1.772165,-958.589765,-2820.412273)">
-          <g transform="matrix(1,0,0,1,-63.219608,16.146646)">
-            <path
-              class="sectors-river-draw"
-              d="M1324.935,4415.998C2286.332,4208.965 2770.792,3894.21 2788.626,3462.339C2797.136,3256.275 2643.131,3109.532 2490.638,2943.53C2313.1,2750.265 1596.029,2715.13 1633.131,2435.661C1682.874,2149.303 2032.238,2252.555 2028.626,2003.304C2026.508,1857.223 1620.934,1463.596 627.063,1661.575"
-              style="fill:none;stroke:#CD8F00;stroke-width:22px;stroke-linecap:round;stroke-linejoin:round;"
-            ></path>
-          </g>
-        </g>
-      </g>
-    </svg>
-
-    <div class="container sectors-grid scroll-rise">
-      <h2 class="section-heading">Built to adapt, not locked in one lane.</h2>
-      <div>
-        <p class="section-lead">
-          The same system works for dealerships, active job sites, property
-          listings, and growing Calgary businesses.
-        </p>
-        <div class="section-foot-action">
-          <a href="/industries" class="btn-primary">See industries we serve</a>
-        </div>
+  <!-- 5. Deliverables Strip ("What a Typical Month Looks Like") -->
+  <section class="deliverables-strip">
+    <div class="container scroll-rise">
+      <h2 class="deliverables-strip-heading">What a typical month looks like</h2>
+      <div class="deliverables-strip-grid">
+        {MONTHLY_DELIVERABLES.map((item) => (
+          <div class="deliverables-strip-item">
+            <h3>{item.label}</h3>
+            <p>{item.detail}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
+  <!-- 6. Industries Preview (All 5 Existing Industries) -->
+  <section class="sectors-band" id="sectorsBand">
+    <div class="container scroll-rise">
+      <div class="sectors-preview-head">
+        <h2 class="section-heading">One system, built for high-ticket local businesses.</h2>
+        <a href="/industries" class="inline-action">See all industries</a>
+      </div>
+
+      <div class="industries-preview-grid">
+        {INDUSTRIES.map((ind) => (
+          <a href={`/industries#${ind.slug}`} class="industry-preview-card">
+            <h3>{ind.title}</h3>
+            <p>{ind.previewAngle}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Compact Founder-Led Block (Replaces an About Us Page) -->
+  <section class="founder-band">
+    <div class="container founder-grid scroll-rise">
+      <figure class="founder-media">
+        <img
+          src="/assets/shoot.webp"
+          alt="Bowline Creative Studio cinema camera rig prepared for an on-site shoot in Calgary"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <div class="founder-copy">
+        <h2 class="section-heading">Direct access, zero agency handoffs.</h2>
+        <p>
+          Big agencies pitch you with senior talent and hand your account to a
+          junior. At Bowline Creative Studio, you work directly with the person
+          planning the strategy, running the camera, cutting the edits, and
+          managing your ads, right here in Calgary.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Closing CTA Section -->
   <CtaSection
-    heading="Ready to grow your reach and turn views into business?"
-    underlineWord="business"
-    copy="Strategy, filming, social, and Meta ads under one roof. Reach out at hello@bowlinecreative.ca or send an inquiry."
-    secondaryHref="https://instagram.com/bowlinecreatives"
-    secondaryLabel="Message @bowlinecreatives"
-    secondaryExternal={true}
+    heading="Stop paying for one-off videos that sit on a hard drive."
+    copy="Book a quick 15-minute call or send a project brief. We will map out what a content and ad system looks like for your business."
+    secondaryHref={SITE.bookingUrl}
+    secondaryLabel="Book a 15-min call"
   />
-
-  <script>
-    const band = document.getElementById("sectorsBand");
-    const paths = Array.from(document.querySelectorAll<SVGPathElement>(".sectors-river-draw"));
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (band && paths.length > 0 && !prefersReduced) {
-      const lengths = paths.map((p) => {
-        const len = typeof p.getTotalLength === "function" ? p.getTotalLength() : 4200;
-        p.style.strokeDasharray = `${len}`;
-        p.style.strokeDashoffset = `${len}`;
-        return len;
-      });
-
-      let maxProgress = 0;
-
-      const updateRiver = () => {
-        const rect = band.getBoundingClientRect();
-        const vh = window.innerHeight;
-        // Draw smoothly and gently across a longer scroll span; latch at max progress so it never undoes
-        const progress = Math.min(Math.max((vh * 0.96 - rect.top) / (vh * 1.15 + rect.height * 0.65), 0), 1);
-        if (progress <= maxProgress) return;
-        maxProgress = progress;
-        paths.forEach((p, i) => {
-          p.style.strokeDashoffset = `${lengths[i] * (1 - maxProgress)}`;
-        });
-        if (maxProgress >= 0.999) {
-          window.removeEventListener("scroll", updateRiver);
-          window.removeEventListener("resize", updateRiver);
-        }
-      };
-
-      window.addEventListener("scroll", updateRiver, { passive: true });
-      window.addEventListener("resize", updateRiver, { passive: true });
-      updateRiver();
-    }
-  </script>
 </BaseLayout>

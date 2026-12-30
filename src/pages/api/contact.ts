@@ -22,6 +22,7 @@ interface ContactPayload {
   phone?: string;
   service?: string;
   notes?: string;
+  industry?: string;
   website?: string; // honeypot
 }
 
@@ -61,8 +62,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const phone = (body.phone || "").trim().slice(0, 60);
   const service = (body.service || "").trim().slice(0, 120);
   const notes = (body.notes || "").trim().slice(0, 4000);
+  const industry = (body.industry || "").trim().slice(0, 80);
 
-  if (!name || !email || !phone || !service || !notes) {
+  if (!name || !business || !email || !service) {
     return json({ ok: false, error: "Please fill out all required fields." }, 400);
   }
 
@@ -82,20 +84,19 @@ export const POST: APIRoute = async ({ request, locals }) => {
     );
   }
 
-  const subject = `New Project Inquiry: ${name}${business ? ` (${business})` : ""}`;
+  const subject = `New Project Inquiry: ${name} (${business})`;
   const text = [
     "New project inquiry from bowlinecreative.ca",
     "",
     `Name: ${name}`,
-    business ? `Business: ${business}` : "",
+    `Business: ${business}`,
     `Email: ${email}`,
-    `Phone: ${phone}`,
-    `What they need: ${service}`,
-    "",
-    "Project description:",
-    notes,
+    phone ? `Phone: ${phone}` : "",
+    industry ? `Industry: ${industry}` : "",
+    `Looking for: ${service}`,
+    notes ? `\nProject notes:\n${notes}` : "",
   ]
-    .filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""))
+    .filter(Boolean)
     .join("\n");
 
   const html = `
@@ -103,12 +104,13 @@ export const POST: APIRoute = async ({ request, locals }) => {
       <h2 style="margin: 0 0 16px; color: #003155;">New Project Inquiry</h2>
       <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
         <tr><td style="padding: 6px 0; color: #465b6c; width: 130px;"><strong>Name</strong></td><td style="padding: 6px 0;">${escapeHtml(name)}</td></tr>
-        ${business ? `<tr><td style="padding: 6px 0; color: #465b6c;"><strong>Business</strong></td><td style="padding: 6px 0;">${escapeHtml(business)}</td></tr>` : ""}
+        <tr><td style="padding: 6px 0; color: #465b6c;"><strong>Business</strong></td><td style="padding: 6px 0;">${escapeHtml(business)}</td></tr>
         <tr><td style="padding: 6px 0; color: #465b6c;"><strong>Email</strong></td><td style="padding: 6px 0;"><a href="mailto:${escapeHtml(email)}" style="color: #003155;">${escapeHtml(email)}</a></td></tr>
-        <tr><td style="padding: 6px 0; color: #465b6c;"><strong>Phone</strong></td><td style="padding: 6px 0;">${escapeHtml(phone)}</td></tr>
-        <tr><td style="padding: 6px 0; color: #465b6c;"><strong>What they need</strong></td><td style="padding: 6px 0;">${escapeHtml(service)}</td></tr>
+        ${phone ? `<tr><td style="padding: 6px 0; color: #465b6c;"><strong>Phone</strong></td><td style="padding: 6px 0;">${escapeHtml(phone)}</td></tr>` : ""}
+        ${industry ? `<tr><td style="padding: 6px 0; color: #465b6c;"><strong>Industry</strong></td><td style="padding: 6px 0;">${escapeHtml(industry)}</td></tr>` : ""}
+        <tr><td style="padding: 6px 0; color: #465b6c;"><strong>Looking for</strong></td><td style="padding: 6px 0;">${escapeHtml(service)}</td></tr>
       </table>
-      <div style="padding: 14px 16px; background: #f5f7f9; border-left: 3px solid #cd8f00; white-space: pre-wrap;">${escapeHtml(notes)}</div>
+      ${notes ? `<div style="padding: 14px 16px; background: #f5f7f9; border-left: 3px solid #cd8f00; white-space: pre-wrap;">${escapeHtml(notes)}</div>` : ""}
       <p style="margin-top: 18px; font-size: 13px; color: #465b6c;">Reply directly to this email to respond to ${escapeHtml(name)}.</p>
     </div>
   `;

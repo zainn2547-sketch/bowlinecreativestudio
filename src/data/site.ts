@@ -16,9 +16,10 @@ export const SITE = {
   location: "Calgary, Alberta",
   email: "hello@bowlinecreative.ca",
   directEmail: "zain@bowlinecreative.ca",
+  /** Replace with your Cal.com or Calendly link whenever ready */
+  bookingUrl: "mailto:hello@bowlinecreative.ca?subject=15-Minute%20Discovery%20Call",
   favicon: "/favicon.svg",
   ogImage: "/assets/shoot.jpg",
-  /** Set this later when wiring Cloudflare Pages/Workers form handling */
   contactFormEndpoint: "/api/contact",
 } as const;
 
@@ -32,6 +33,4 @@ export const NAV_LINKS: NavLink[] = [
 
 export const SOCIAL_LINKS: SocialLink[] = [
   { label: "Instagram", handle: "@bowlinecreatives", url: "https://instagram.com/bowlinecreatives" },
-  // Hidden for now; uncomment (and add Facebook here) when ready:
-  // { label: "TikTok", handle: "@bowlinecreatives", url: "https://www.tiktok.com/@bowlinecreatives" },
 ];

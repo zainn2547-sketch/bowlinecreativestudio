@@ -3,28 +3,29 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import ProcessTimeline from "../components/ProcessTimeline.astro";
 import CtaSection from "../components/CtaSection.astro";
-import { ENGAGEMENT_TIERS } from "../data/services";
+import { ENGAGEMENT_TIERS, SERVICE_FAQS } from "../data/services";
+import { SITE } from "../data/site";
 ---
 
 <BaseLayout
   title="Services | Bowline Creative Studio"
-  description="One studio handling ideation, filming, editing, social media management, analytics, and Meta ads in Calgary, Alberta."
+  description="End-to-end commercial video production, social media publishing, analytics, and paid Meta ads in Calgary, Alberta."
 >
   <PageHero
-    title="One studio, ideation to deployment."
-    lead="We run the full sequence in Calgary, from the first brief to the campaign bringing in new business."
+    title="Services built to turn local attention into leads."
+    lead="We run the full sequence in Calgary, from ideation and filming through editing, publishing, analytics, and Meta ads."
   />
 
   <ProcessTimeline
     heading="How a project runs"
     lead="Six connected steps. Open any step to see what is included."
     stepPhotos={{
-      "01": { src: "/assets/roadmap-cw.jpg", alt: "Event coverage from CW2025" },
-      "02": { src: "/assets/bmw-yellow-drl.jpg", alt: "White BMW rolling motion shot with yellow daytime running lights" },
-      "03": { src: "/assets/cw-art.jpg", alt: "Painting featured during CW2025 event coverage" },
-      "04": { src: "/assets/car-mercedes-ext.jpg", alt: "Classic red Mercedes-Benz 280SL exterior shot" },
-      "05": { src: "/assets/cw-stage.jpg", alt: "Speaker on stage during CW2025 event coverage" },
-      "06": { src: "/assets/roadmap-lotus.jpg", alt: "Lotus steering wheel interior detail" },
+      "01": { src: "/assets/roadmap-cw.webp", alt: "Event coverage from CW2025" },
+      "02": { src: "/assets/bmw-yellow-drl.webp", alt: "White BMW rolling motion shot with yellow daytime running lights" },
+      "03": { src: "/assets/cw-art.webp", alt: "Painting featured during CW2025 event coverage" },
+      "04": { src: "/assets/car-mercedes-ext.webp", alt: "Classic red Mercedes-Benz 280SL exterior shot" },
+      "05": { src: "/assets/cw-stage.webp", alt: "Speaker on stage during CW2025 event coverage" },
+      "06": { src: "/assets/roadmap-lotus.webp", alt: "Lotus steering wheel interior detail" },
     }}
   />
 
@@ -32,34 +33,81 @@ import { ENGAGEMENT_TIERS } from "../data/services";
     <div class="container scroll-rise">
       <h2 class="section-heading">Ways to work together</h2>
       <p class="section-lead">
-        Start where it makes sense and scale from there.
+        Clear scopes with concrete deliverables, built to scale with your business.
       </p>
 
       <div class="engagement-grid">
         {ENGAGEMENT_TIERS.map((tier) => (
-          <article class="engagement-card">
-            <div class="media-slot">
-              {tier.mediaSrc ? (
-                <img src={tier.mediaSrc} alt={tier.mediaAlt ?? tier.title} loading="lazy" />
-              ) : (
-                <span class="media-slot-label">{tier.placeholderLabel}</span>
-              )}
-            </div>
+          <article class:list={["engagement-card", tier.recommended && "engagement-card--recommended"]}>
+            {tier.mediaSrc && (
+              <div class="media-slot">
+                <img src={tier.mediaSrc} alt={tier.mediaAlt ?? tier.title} loading="lazy" decoding="async" />
+                {tier.tag && (
+                  <span class:list={["tier-badge", tier.recommended && "tier-badge--gold"]}>
+                    {tier.tag}
+                  </span>
+                )}
+              </div>
+            )}
             <div class="engagement-body">
               <h3>{tier.title}</h3>
-              <p>{tier.description}</p>
+              <p>{tier.summary}</p>
+              <ul class="tier-bullets">
+                {tier.bullets.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
             </div>
           </article>
         ))}
+      </div>
+
+      <div class="service-callouts">
+        <div class="callout-box callout-box--navy">
+          <h3>Your time commitment</h3>
+          <p>
+            One 30-minute monthly planning call plus 2 to 3 hours on-site for
+            filming. We handle the rest.
+          </p>
+        </div>
+
+        <div class="callout-box callout-box--light">
+          <h3>Meta ad spend transparency</h3>
+          <p>
+            Ad spend is paid directly by you to Meta with zero markup. Our fee
+            covers creative production, campaign management, and reporting.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="container scroll-rise">
+      <div class="faq-layout">
+        <div>
+          <h2 class="section-heading">Common questions</h2>
+          <p class="section-lead">
+            Straight answers on turnaround, ownership, retainers, and travel across Alberta.
+          </p>
+        </div>
+        <div class="faq-list">
+          {SERVICE_FAQS.map((item) => (
+            <details class="faq-item">
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </div>
   </section>
 
   <CtaSection
-    heading="Ready to grow your views and reach?"
-    copy="Tell us what your business is working toward and we will put together a straightforward starting point."
-    secondaryHref="/industries"
-    secondaryLabel="Browse industries"
+    heading="Stop paying for one-off videos that sit on a hard drive."
+    copy="Book a quick 15-minute call or send a project brief. We will map out what a content and ad system looks like for your business."
+    secondaryHref={SITE.bookingUrl}
+    secondaryLabel="Book a 15-min call"
     scrollRise={false}
   />
 </BaseLayout>

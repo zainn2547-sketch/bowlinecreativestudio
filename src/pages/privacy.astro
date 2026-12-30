@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { SITE } from "../data/site";
+---
+
+<BaseLayout
+  title="Privacy Policy | Bowline Creative Studio"
+  description="How Bowline Creative Studio in Calgary, Alberta collects, uses, and protects inquiry data, analytics, and advertising cookies."
+>
+  <PageHero
+    title="Privacy Policy."
+    lead="How Bowline Creative Studio handles contact inquiries, website analytics, and advertising cookies."
+  />
+
+  <section class="legal-page">
+    <div class="container legal-content">
+      <p class="legal-updated">Last updated: December 30, 2026</p>
+
+      <h2>1. Contact form data collection</h2>
+      <p>
+        When you submit a project inquiry on bowlinecreative.ca, we collect the information you
+        provide in the form, including your name, business name or website, email address,
+        optional phone number, selected service interest, and project notes. We use this
+        information solely to respond to your inquiry, prepare a project proposal, and
+        communicate with you about working together. We never sell or rent your contact details.
+      </p>
+
+      <h2>2. Website analytics</h2>
+      <p>
+        We use privacy-first website analytics (Cloudflare Web Analytics) to understand overall
+        page views, loading performance, and which sections visitors find useful. This data is
+        aggregated and used to improve site speed and user experience.
+      </p>
+
+      <h2>3. Meta Pixel and advertising cookies</h2>
+      <p>
+        We may use the Meta Pixel and similar advertising cookies on this website to measure ad
+        effectiveness, understand how visitors interact with our pages after clicking an ad, and
+        deliver relevant ads on Instagram and Facebook. You can manage or disable cookies at any
+        time through your browser settings or your Meta ad preferences.
+      </p>
+
+      <h2>4. Data access and deletion requests</h2>
+      <p>
+        You may request access to, correction of, or deletion of any personal information you have
+        submitted to us at any time. Email us directly at{" "}
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we will process your request promptly.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

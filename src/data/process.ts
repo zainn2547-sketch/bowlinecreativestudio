@@ -12,7 +12,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     side: "left",
     title: "Ideation",
     description:
-      "We lock in your goal, audience, and concepts before shoot day so every frame has a purpose.",
+      "We map out hooks, angles, and shot lists built around what actually makes your local buyers stop scrolling.",
     deliverables: [
       "Creative brief and campaign angle",
       "Shot list and location plan",
@@ -25,7 +25,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     side: "right",
     title: "Filming",
     description:
-      "On-location production tailored to your space, from dealership bays and job sites to listings and storefronts.",
+      "Efficient, low-disruption on-site shoots in Calgary designed to capture a full month of content in one session.",
     deliverables: [
       "4K video capture",
       "Clean audio and lighting",
@@ -36,12 +36,12 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: "03",
     side: "left",
-    title: "Editing",
+    title: "Editing & Colour",
     description:
-      "Colour, sound, and pacing cut natively for each platform, never recycled crops.",
+      "Tight pacing, clean sound design, and commercial colour grading formatted for Reels, TikTok, and paid ads.",
     deliverables: [
-      "Native vertical and horizontal edits",
-      "Colour grading",
+      "Native 9:16 vertical and 16:9 horizontal edits",
+      "Commercial colour grading",
       "Sound design and licensed music",
       "Captions formatted for mobile viewing",
     ],
@@ -49,9 +49,9 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: "04",
     side: "right",
-    title: "Deployment and social management",
+    title: "Publishing & Social Management",
     description:
-      "We write captions, schedule posts, and keep your feeds consistent so footage never sits on a drive.",
+      "Consistent scheduling, captions, and formatting handled for you so nothing sits on a hard drive.",
     deliverables: [
       "Monthly posting calendar",
       "Caption writing and publishing",
@@ -62,11 +62,11 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: "05",
     side: "left",
-    title: "Analytic breakdowns",
+    title: "Analytics & Reporting",
     description:
-      "Plain-English monthly reviews covering reach, retention, inquiries, and what we adjust next.",
+      "Clear monthly breakdowns of watch time, reach, and lead flow, with zero vanity metrics.",
     deliverables: [
-      "Reach and retention summary",
+      "Watch time, reach, and inquiry summary",
       "Breakdown of top-performing concepts",
       "Next month's creative adjustments",
       "Short review call or recap note",
@@ -75,14 +75,14 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: "06",
     side: "right",
-    title: "Paid Meta ads",
+    title: "Paid Meta Ads",
     description:
-      "Targeted Instagram and Facebook campaigns built directly from our shoots to turn views into leads.",
+      "Targeted local ad campaigns that put your best-performing videos in front of Calgary buyers ready to inquire.",
     deliverables: [
-      "Campaign setup and local targeting",
+      "Campaign setup and Calgary neighbourhood targeting",
       "Multiple ad variations from one shoot",
-      "Ongoing testing and budget tuning",
-      "Lead-focused reporting",
+      "Ongoing creative testing and budget tuning",
+      "Lead-focused performance reporting",
     ],
   },
 ];

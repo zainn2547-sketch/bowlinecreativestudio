@@ -2,62 +2,174 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import CtaSection from "../components/CtaSection.astro";
-import { SOCIAL_LINKS } from "../data/site";
+import { SITE } from "../data/site";
 
-const SELECTED_PHOTOS = [
-  { src: "/assets/car-parkade.jpg", alt: "Car photographed on downtown Calgary parkade at golden hour" },
-  { src: "/assets/roadmap-cw.jpg", alt: "Event coverage from CW2025" },
-  { src: "/assets/car-bmw.jpg", alt: "BMW parked along tree-lined street at golden hour" },
-  { src: "/assets/roadmap-lotus.jpg", alt: "Lotus steering wheel interior detail" },
-  { src: "/assets/car-mercedes-ext.jpg", alt: "Classic red Mercedes-Benz 280SL exterior shot" },
-  { src: "/assets/roadmap-rs5.jpg", alt: "Audi RS5 automotive detail" },
-  { src: "/assets/car-mercedes-int.jpg", alt: "Classic Mercedes-Benz wood dash and steering wheel interior" },
-  { src: "/assets/car-wrx.jpg", alt: "Orange WRX rolling motion shot" },
+const MOTION_EDITS = [
+  {
+    src: "/assets/edit-coastal.mp4",
+    poster: "/assets/edit-coastal-poster.webp",
+    title: "Coastal Drive & Water Study",
+    tag: "Night Lighting & Colour",
+  },
+  {
+    src: "/assets/edit-italy.mp4",
+    poster: "/assets/edit-italy-poster.webp",
+    title: "Mediterranean Travel Cut",
+    tag: "Pacing & Transitions",
+  },
+];
+
+const ARCHIVE_STILLS = [
+  {
+    src: "/assets/car-parkade.webp",
+    alt: "Vehicle photographed on a downtown Calgary parkade at golden hour",
+    caption: "Golden-Hour Commercial Lighting",
+    category: "automotive",
+  },
+  {
+    src: "/assets/roadmap-cw.webp",
+    alt: "Stage speaker and auction moment at CW2025",
+    caption: "Live Event Coverage: CW2025",
+    category: "events",
+  },
+  {
+    src: "/assets/bmw-yellow-drl.webp",
+    alt: "White BMW rolling motion shot with yellow daytime running lights",
+    caption: "Rolling Motion & Colour Grade",
+    category: "automotive",
+  },
+  {
+    src: "/assets/cw-stage.webp",
+    alt: "Keynote speaker on stage during CW2025",
+    caption: "Stage Lighting & Framing",
+    category: "events",
+  },
+  {
+    src: "/assets/car-bmw.webp",
+    alt: "BMW parked along a tree-lined Calgary street at sunset",
+    caption: "Dusk Exterior Contrast",
+    category: "automotive",
+  },
+  {
+    src: "/assets/cw-art.webp",
+    alt: "Artwork detail captured during CW2025 event",
+    caption: "Editorial & Detail Framing",
+    category: "events",
+  },
+  {
+    src: "/assets/car-mercedes-ext.webp",
+    alt: "Classic red Mercedes-Benz 280SL exterior shot",
+    caption: "Classic Profile Composition",
+    category: "automotive",
+  },
+  {
+    src: "/assets/roadmap-lotus.webp",
+    alt: "Lotus steering wheel and cabin detail",
+    caption: "Interior Macro Lighting",
+    category: "automotive",
+  },
+  {
+    src: "/assets/bmw-temple.webp",
+    alt: "BMW framed against golden stone architecture in Calgary",
+    caption: "Architectural Scale Framing",
+    category: "automotive",
+  },
+  {
+    src: "/assets/roadmap-rs5.webp",
+    alt: "Audi RS5 interior badge macro detail",
+    caption: "Shallow Depth Detail",
+    category: "automotive",
+  },
+  {
+    src: "/assets/car-mercedes-int.webp",
+    alt: "Classic Mercedes wood trim dash and gauges",
+    caption: "Warm Cabin Colour Grade",
+    category: "automotive",
+  },
+  {
+    src: "/assets/bmw-trio.webp",
+    alt: "Three BMWs lined up outside a modern commercial facade",
+    caption: "Multi-Vehicle Commercial Staging",
+    category: "automotive",
+  },
+  {
+    src: "/assets/car-wrx.webp",
+    alt: "Orange WRX captured in a rolling motion shot",
+    caption: "High-Speed Panning Blur",
+    category: "automotive",
+  },
+  {
+    src: "/assets/strip-4753.webp",
+    alt: "Selected photography from Bowline Creative Studio",
+    caption: "Natural Light Location Study",
+    category: "automotive",
+  },
 ];
 ---
 
 <BaseLayout
-  title="Work and Archive | Bowline Creative Studio"
-  description="Bowline Creative Studio is taking on founding client partnerships in Calgary. Follow @bowlinecreatives on Instagram."
+  title="Selected Archive | Bowline Creative Studio"
+  description="Selected automotive, event, and motion work demonstrating Bowline Creative Studio's approach to lighting, pacing, and colour in Calgary."
 >
   <PageHero
-    title="Work and archive."
-    lead="No borrowed logos or fake case studies. Our first Calgary client projects will publish here as they wrap."
+    title="Selected Archive."
+    lead="Selected automotive, event, and motion work demonstrating our approach to lighting, pacing, and colour."
   />
 
-  <section class="archive">
-    <div class="container">
-      <div class="archive-grid scroll-rise">
-        <div>
-          <h2 class="section-heading">Follow along while the first roster builds</h2>
-          <p class="section-lead">
-            Follow @bowlinecreatives on Instagram for behind-the-scenes work and studio updates.
-          </p>
-          <div class="archive-links">
-            {SOCIAL_LINKS.map((social) => (
-              <a href={social.url} target="_blank" rel="noopener noreferrer">{social.label}</a>
-            ))}
-          </div>
-        </div>
+  <!-- Featured Motion Section (Top of Page) -->
+  <section class="archive-motion">
+    <div class="container scroll-rise">
+      <div class="archive-motion-head">
+        <h2 class="section-heading light">Featured motion</h2>
+        <p class="section-lead light-muted">
+          Personal project cuts focused on camera movement, rhythm, and colour grading.
+        </p>
+      </div>
 
-        <aside class="founding-box">
-          <h3>Founding client partnerships</h3>
-          <p>
-            Limited founding rates for Calgary businesses ready for full-chain
-            content, social management, and paid ads.
-          </p>
-          <a href="/contact" class="btn-gold">Ask about founding rates</a>
-        </aside>
+      <div class="archive-motion-grid">
+        {MOTION_EDITS.map((edit) => (
+          <article class="motion-card">
+            <div class="motion-card-video">
+              <video
+                src={edit.src}
+                poster={edit.poster}
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label={`${edit.title}: ${edit.tag}`}
+              ></video>
+            </div>
+            <div class="motion-card-meta">
+              <h3>{edit.title}</h3>
+              <span class="craft-tag">{edit.tag}</span>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
+  <!-- Categorized Stills Grid (Filterable: All, Automotive, Events) -->
   <section class="archive-gallery">
     <div class="container scroll-rise">
-      <div class="gallery-grid">
-        {SELECTED_PHOTOS.map((photo) => (
-          <figure class="gallery-item">
-            <img src={photo.src} alt={photo.alt} loading="lazy" />
+      <div class="archive-filter-bar">
+        <h2 class="section-heading">Categorized stills</h2>
+        <div class="filter-pills" role="tablist" aria-label="Filter archive stills">
+          <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-pill" data-filter="automotive" role="tab" aria-selected="false">Automotive</button>
+          <button type="button" class="filter-pill" data-filter="events" role="tab" aria-selected="false">Events</button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="archiveGalleryGrid">
+        {ARCHIVE_STILLS.map((photo) => (
+          <figure class="gallery-card" data-category={photo.category}>
+            <div class="gallery-item">
+              <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+            </div>
+            <figcaption>{photo.caption}</figcaption>
           </figure>
         ))}
       </div>
@@ -65,10 +177,28 @@ const SELECTED_PHOTOS = [
   </section>
 
   <CtaSection
-    heading="Ready to grow your views and reach?"
-    copy="Tell us what your business is working toward and we will put together a straightforward starting point."
-    secondaryHref="https://instagram.com/bowlinecreatives"
-    secondaryLabel="Message @bowlinecreatives"
-    secondaryExternal={true}
+    heading="Want this level of craft for your business?"
+    copy="Send a quick brief or book a 15-minute call to talk through what we would shoot for your brand in Calgary."
+    secondaryHref={SITE.bookingUrl}
+    secondaryLabel="Book a 15-min call"
   />
+
+  <script>
+    const pills = Array.from(document.querySelectorAll<HTMLButtonElement>(".filter-pill"));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("#archiveGalleryGrid .gallery-card"));
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const filter = pill.dataset.filter || "all";
+        pills.forEach((p) => {
+          const active = p === pill;
+          p.classList.toggle("is-active", active);
+          p.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        cards.forEach((card) => {
+          card.hidden = filter !== "all" && card.dataset.category !== filter;
+        });
+      });
+    });
+  </script>
 </BaseLayout>

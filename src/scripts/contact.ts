@@ -5,6 +5,17 @@ const formWrap = document.getElementById("inquiryFormWrap");
 const successWrap = document.getElementById("inquirySuccess");
 const errorEl = document.getElementById("inquiryError");
 const submitBtn = document.getElementById("inquirySubmitBtn") as HTMLButtonElement | null;
+const notesInput = document.getElementById("inquiryNotes") as HTMLTextAreaElement | null;
+
+// Pre-fill industry context cleanly if arriving from /industries?industry=[slug]
+if (notesInput && !notesInput.value) {
+  const params = new URLSearchParams(window.location.search);
+  const industry = (params.get("industry") || "").trim();
+  if (industry) {
+    const formatted = industry.replace(/-/g, " ");
+    notesInput.placeholder = `Tell us about your ${formatted} business, goals, and timeline`;
+  }
+}
 
 if (inquiryForm && formWrap && successWrap) {
   const newInquiryBtn = document.getElementById("newInquiryBtn");
@@ -33,6 +44,9 @@ if (inquiryForm && formWrap && successWrap) {
     }
 
     const data = new FormData(inquiryForm);
+    const params = new URLSearchParams(window.location.search);
+    const industry = (params.get("industry") || "").trim();
+
     const payload = {
       name: (data.get("name") || "").toString().trim(),
       business: (data.get("business") || "").toString().trim(),
@@ -40,6 +54,7 @@ if (inquiryForm && formWrap && successWrap) {
       phone: (data.get("phone") || "").toString().trim(),
       service: (data.get("service") || "").toString().trim(),
       notes: (data.get("notes") || "").toString().trim(),
+      industry,
       website: (data.get("website") || "").toString().trim(),
     };
 
@@ -75,7 +90,7 @@ if (inquiryForm && formWrap && successWrap) {
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Get in touch";
+        submitBtn.textContent = "Send inquiry";
       }
     }
   });

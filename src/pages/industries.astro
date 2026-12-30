@@ -3,61 +3,68 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import CtaSection from "../components/CtaSection.astro";
 import { INDUSTRIES } from "../data/industries";
+import { SITE } from "../data/site";
 ---
 
 <BaseLayout
   title="Industries | Bowline Creative Studio"
-  description="Video production and social media for automotive, industrial, real estate, business, and institutional clients across Calgary and Alberta."
+  description="Commercial video, social media, and Meta ads for automotive, industrial, real estate, business, and institutional organizations in Calgary and Alberta."
 >
   <PageHero
-    title="Industries we work with."
-    lead="Not boxed into one niche. We adapt every shoot and campaign to fit your space and audience across Calgary."
+    title="Industries we serve."
+    lead="The same six-step production and paid social system adapts to how local buyers research, compare, and book in your market."
   />
 
   <section class="showcase-band">
     <div class="container">
       <div class="showcase-stack">
         {INDUSTRIES.map((industry) => (
-          <article class:list={["showcase-card", industry.flip && "showcase-card--flip", "scroll-rise"]}>
+          <article
+            id={industry.slug}
+            class:list={["showcase-card", industry.flip && "showcase-card--flip", "scroll-rise"]}
+          >
             <div class="showcase-content">
-              <div>
+              <div class="showcase-text">
                 <h2>{industry.title}</h2>
+                <p class="industry-label">The bottleneck</p>
+                <p>{industry.bottleneck}</p>
+
                 <details class="mobile-more" open>
-                  <summary>Learn more</summary>
+                  <summary>What we would shoot first</summary>
                   <div class="mobile-more-body">
-                    <p>{industry.description}</p>
-                    <p class="showcase-deliverables">{industry.deliverables}</p>
+                    <p class="industry-label industry-label--desktop">What we would shoot first</p>
+                    <ul class="shoot-first-list">
+                      {industry.shootFirst.map((concept) => (
+                        <li>{concept}</li>
+                      ))}
+                    </ul>
                   </div>
                 </details>
               </div>
+
+              <a href={`/contact?industry=${industry.slug}`} class="btn-gold showcase-btn">
+                Plan {industry.title.toLowerCase()} content
+              </a>
             </div>
+
             <div class="showcase-media">
-              {industry.mediaSrc ? (
-                <img src={industry.mediaSrc} alt={industry.mediaAlt ?? industry.title} loading="lazy" />
-              ) : (
-                <span class="media-slot-label">{industry.placeholderLabel}</span>
-              )}
+              <img
+                src={industry.mediaSrc}
+                alt={industry.mediaAlt}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </article>
         ))}
-      </div>
-
-      <div class="showcase-open scroll-rise">
-        <div>
-          <h2>Something else?</h2>
-          <p>
-            Do not fit neatly into one of these five? Reach out anyway. We care
-            about growing your reach, not putting you in a box.
-          </p>
-        </div>
       </div>
     </div>
   </section>
 
   <CtaSection
-    heading="Ready to grow your views and reach?"
-    copy="Tell us what your business is working toward and we will put together a straightforward starting point."
-    secondaryHref="/services"
-    secondaryLabel="See our 6-step process"
+    heading="Not in one of these lanes? Tell us what you are building."
+    copy="Send a short brief and we will outline how a structured content and Meta ads system can work for your market."
+    secondaryHref={SITE.bookingUrl}
+    secondaryLabel="Book a 15-min call"
   />
 </BaseLayout>

@@ -1,60 +1,85 @@
 export interface IndustryShowcase {
+  slug: string;
   title: string;
-  description: string;
-  deliverables: string;
-  placeholderLabel: string;
+  previewAngle: string;
+  bottleneck: string;
+  shootFirst: string[];
   flip?: boolean;
-  /** Optional R2 image URL to render inside .showcase-media */
-  mediaSrc?: string;
-  mediaAlt?: string;
+  mediaSrc: string;
+  mediaAlt: string;
 }
 
 export const INDUSTRIES: IndustryShowcase[] = [
   {
+    slug: "automotive",
     title: "Automotive",
-    description:
-      "Dealerships, detailers, wrap shops, and garages looking to reach local buyers and book more bays.",
-    deliverables: "Inventory reels, shop features, delivery videos, Meta lead ads",
-    placeholderLabel: "Automotive media coming soon",
-    mediaSrc: "/assets/automotive.jpg",
-    mediaAlt: "Automotive showcase",
+    previewAngle: "Move inventory faster and keep detail, wrap, and service bays booked locally.",
+    bottleneck:
+      "Static lot photos blur together on Marketplace and Instagram, leaving high-margin builds and service bays competing purely on price. Buyers in Calgary need to see craftsmanship, sound, and real results before they book a bay or walk into a showroom.",
+    shootFirst: [
+      "30-second rolling and detail feature highlighting a flagship build or wrap job",
+      "Before-and-after bay transformation cut for 9:16 Reels and local Meta lead ads",
+      "Walkaround inventory spotlight answering the top three buyer questions up front",
+    ],
+    mediaSrc: "/assets/automotive.webp",
+    mediaAlt: "Automotive exterior photographed in Calgary",
   },
   {
+    slug: "industrial",
     title: "Industrial",
-    description:
-      "Construction, trades, fleets, and heavy equipment filmed on location to win bids and recruit stronger crews.",
-    deliverables: "Project recaps, crew profiles, recruiting videos, local ad campaigns",
-    placeholderLabel: "Industrial media coming soon",
+    previewAngle: "Build trust with commercial buyers and attract skilled tradespeople across Alberta.",
+    bottleneck:
+      "Strong trades, construction crews, and industrial operators often look invisible online compared to louder competitors with half the capability. Decision-makers checking your company before awarding a bid or accepting a job offer want proof of real crews, safe sites, and modern equipment.",
+    shootFirst: [
+      "On-site project progression film showing crew precision and heavy equipment in action",
+      "60-second recruiting video featuring real team members explaining why they stay",
+      "Short capability spotlight tailored for commercial bids and LinkedIn outreach",
+    ],
     flip: true,
-    mediaSrc: "/assets/industrial.jpg",
-    mediaAlt: "Industrial showcase",
+    mediaSrc: "/assets/industrial.webp",
+    mediaAlt: "Industrial metalwork and crane operation on location",
   },
   {
+    slug: "real-estate",
     title: "Real estate",
-    description:
-      "Residential, commercial, and custom builds shot to widen listing reach and bring in buyer inquiries.",
-    deliverables: "Property walkthroughs, agent brand content, builder series, Meta ads",
-    placeholderLabel: "Real estate media coming soon",
-    mediaSrc: "/assets/realestate.jpg",
-    mediaAlt: "Real estate showcase",
+    previewAngle: "Widen listing reach and turn neighbourhood walkthroughs into direct buyer inquiries.",
+    bottleneck:
+      "Standard slideshow tours rarely hold attention past three seconds, and most agents only market properties instead of building local recognition. Consistent, sharp video turns individual listings into an inbound pipeline of buyers and sellers across Calgary neighbourhoods.",
+    shootFirst: [
+      "Fast-paced 45-second architectural walkthrough built for Instagram Reels and Meta ads",
+      "Agent-led neighbourhood spotlight pairing a live listing with local lifestyle context",
+      "Custom build or renovation progress reel showing finish quality up close",
+    ],
+    mediaSrc: "/assets/realestate.webp",
+    mediaAlt: "Modern residential interior photographed for real estate",
   },
   {
+    slug: "business",
     title: "Business",
-    description:
-      "Brand films, events, and ongoing social content built to grow reach and turn attention into sales.",
-    deliverables: "Brand films, event recaps, monthly retainers, full-funnel Meta ads",
-    placeholderLabel: "Business media coming soon",
+    previewAngle: "Replace sporadic phone clips with a predictable content and paid-lead engine.",
+    bottleneck:
+      "Most local businesses know they should post consistently, but filming falls off the moment client work gets busy. Without a repeatable shoot and ad system, your brand stays reliant on referrals while competitors capture local search and social attention.",
+    shootFirst: [
+      "Founder-led 45-second brand story clarifying who you help and how to book",
+      "Monthly batch of 8 to 10 short-form authority clips answering real customer objections",
+      "Local Meta retargeting ad turning website visitors and video viewers into booked calls",
+    ],
     flip: true,
-    mediaSrc: "/assets/businesss.jpg",
-    mediaAlt: "Business showcase",
+    mediaSrc: "/assets/businesss.webp",
+    mediaAlt: "Commercial business environment and team collaboration",
   },
   {
+    slug: "institutional",
     title: "Institutional",
-    description:
-      "Video and social campaigns for schools, programs, and organizations reaching students and families.",
-    deliverables: "Program highlights, campus tours, student stories, event recaps",
-    placeholderLabel: "Institutional media coming soon",
-    mediaSrc: "/assets/institutional.jpg",
-    mediaAlt: "Institutional showcase",
+    previewAngle: "Show prospective students, families, and communities what makes your program stand out.",
+    bottleneck:
+      "Brochures and static web pages struggle to convey the real energy of a campus, training program, or community organization. Families and applicants want authentic visual proof of facilities, instructors, and student outcomes before they register or attend an open house.",
+    shootFirst: [
+      "Campus and facility walkthrough highlighting hands-on spaces and daily atmosphere",
+      "Short student or program highlight cut for open-house registration Meta campaigns",
+      "Event coverage recap designed for stakeholders, donors, and community social feeds",
+    ],
+    mediaSrc: "/assets/institutional.webp",
+    mediaAlt: "Institutional campus and community program highlight",
   },
 ];
