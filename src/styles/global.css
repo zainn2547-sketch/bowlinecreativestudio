@@ -1934,8 +1934,8 @@ html.tx-active .page-transition {
 
 /* Motion Showcase (Full-Bleed) */
 .motion-showcase {
-  background: var(--harbor);
-  padding: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--harbor-deep);
+  padding: 0;
 }
 
 .motion-frame {
@@ -1945,7 +1945,6 @@ html.tx-active .page-transition {
   max-height: 78vh;
   overflow: hidden;
   background: var(--harbor-deep);
-  border-bottom: 1px solid var(--rule-dark);
 }
 
 .motion-frame video {
@@ -2003,6 +2002,12 @@ html.tx-active .page-transition {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.25rem;
+}
+
+.craft-footer {
+  margin-top: 1.75rem;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .craft-card {
