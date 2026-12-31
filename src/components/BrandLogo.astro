@@ -1,5 +1,5 @@
 ---
-// Exact Bowline Creative Studio header logo (brand-assets/bowline-dark-header-logo.svg)
+// Exact Bowline Creative Studio header logo (bowline-dark-header-logo + subtle drop shadow on text)
 ---
 
 <svg
@@ -19,6 +19,10 @@
     <mask id="headerCurvesMask" maskUnits="userSpaceOnUse" x="0" y="0" width="5000" height="5000">
       <rect x="0" y="0" width="5000" height="5000" fill="url(#headerCurvesFade)"></rect>
     </mask>
+    <filter id="headerTextShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="28" flood-color="#001220" flood-opacity="0.24" />
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#001220" flood-opacity="0.14" />
+    </filter>
   </defs>
   <g mask="url(#headerCurvesMask)" opacity="0.72">
     <g transform="matrix(1.772165,0,0,1.772165,-1635.865929,-2888.933929)">
@@ -38,27 +42,29 @@
       </g>
     </g>
   </g>
-  <g transform="matrix(1.230516,0,0,1.230516,-537.709962,372.078522)">
-    <g transform="matrix(0.847348,0,0,0.848228,-186.304322,924.520059)">
-      <g transform="matrix(0.973983,0,0,0.973983,1018.387327,1286.992605)">
-        <text
-          x="0px"
-          y="0px"
-          style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1041.667px;fill:#003155;"
-        >b<tspan style="letter-spacing:-15.63px">o</tspan>wli<tspan style="letter-spacing:5.21px">n</tspan>e</text>
+  <g filter="url(#headerTextShadow)">
+    <g transform="matrix(1.230516,0,0,1.230516,-537.709962,372.078522)">
+      <g transform="matrix(0.847348,0,0,0.848228,-186.304322,924.520059)">
+        <g transform="matrix(0.973983,0,0,0.973983,1018.387327,1286.992605)">
+          <text
+            x="0px"
+            y="0px"
+            style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1041.667px;fill:#003155;"
+          >b<tspan style="letter-spacing:-15.63px">o</tspan>wli<tspan style="letter-spacing:5.21px">n</tspan>e</text>
+        </g>
       </g>
     </g>
-  </g>
-  <g transform="matrix(1,0,0,1,223.374868,876.191479)">
-    <g transform="matrix(1.158527,0,0,1.158527,-373.063566,418.134076)">
-      <g transform="matrix(0.9,0,0,0.900936,-351.277691,897.968896)">
-        <g transform="matrix(0.973983,0,0,0.973983,1018.387327,1286.992605)">
-          <g transform="matrix(0.5,0,0,0.5,895.777686,-322.558136)">
-            <text
-              x="0px"
-              y="0px"
-              style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1041.667px;fill:#003155;"
-            >c<tspan style="letter-spacing:-10.42px">r</tspan><tspan style="letter-spacing:-15.63px">e</tspan>ati<tspan style="letter-spacing:-15.63px">v</tspan>e</text>
+    <g transform="matrix(1,0,0,1,223.374868,876.191479)">
+      <g transform="matrix(1.158527,0,0,1.158527,-373.063566,418.134076)">
+        <g transform="matrix(0.9,0,0,0.900936,-351.277691,897.968896)">
+          <g transform="matrix(0.973983,0,0,0.973983,1018.387327,1286.992605)">
+            <g transform="matrix(0.5,0,0,0.5,895.777686,-322.558136)">
+              <text
+                x="0px"
+                y="0px"
+                style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1041.667px;fill:#003155;"
+              >c<tspan style="letter-spacing:-10.42px">r</tspan><tspan style="letter-spacing:-15.63px">e</tspan>ati<tspan style="letter-spacing:-15.63px">v</tspan>e</text>
+            </g>
           </g>
         </g>
       </g>
