@@ -8,13 +8,13 @@ const MOTION_EDITS = [
   {
     src: "/assets/Archive%20Cold.mp4",
     poster: "/assets/edit-coastal-poster.webp",
-    title: "Coastal Drive & Water Study",
+    title: "Nightfall",
     tag: "Night Lighting & Colour",
   },
   {
     src: "/assets/Archive%20Warm.mp4",
     poster: "/assets/edit-italy-poster.webp",
-    title: "Mediterranean Travel Cut",
+    title: "Golden Hour",
     tag: "Pacing & Transitions",
   },
 ];
@@ -154,21 +154,16 @@ const ARCHIVE_STILLS = [
     </div>
   </section>
 
-  <!-- Categorized Stills Grid (Filterable: All, Automotive, Events) -->
+  <!-- Stills Grid -->
   <section class="archive-gallery">
     <div class="container scroll-rise">
       <div class="archive-filter-bar">
-        <h2 class="section-heading">Categorized stills</h2>
-        <div class="filter-pills" role="tablist" aria-label="Filter archive stills">
-          <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button type="button" class="filter-pill" data-filter="automotive" role="tab" aria-selected="false">Automotive</button>
-          <button type="button" class="filter-pill" data-filter="events" role="tab" aria-selected="false">Events</button>
-        </div>
+        <h2 class="section-heading">Stills</h2>
       </div>
 
       <div class="gallery-grid" id="archiveGalleryGrid">
         {ARCHIVE_STILLS.map((photo) => (
-          <figure class="gallery-card" data-category={photo.category}>
+          <figure class="gallery-card">
             <div class="gallery-item">
               <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
             </div>
@@ -184,23 +179,4 @@ const ARCHIVE_STILLS = [
     secondaryHref={SITE.directInquiryMailto}
     secondaryLabel="Email us directly"
   />
-
-  <script>
-    const pills = Array.from(document.querySelectorAll<HTMLButtonElement>(".filter-pill"));
-    const cards = Array.from(document.querySelectorAll<HTMLElement>("#archiveGalleryGrid .gallery-card"));
-
-    pills.forEach((pill) => {
-      pill.addEventListener("click", () => {
-        const filter = pill.dataset.filter || "all";
-        pills.forEach((p) => {
-          const active = p === pill;
-          p.classList.toggle("is-active", active);
-          p.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        cards.forEach((card) => {
-          card.hidden = filter !== "all" && card.dataset.category !== filter;
-        });
-      });
-    });
-  </script>
 </BaseLayout>
