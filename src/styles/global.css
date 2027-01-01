@@ -1942,7 +1942,6 @@ html.tx-active .page-transition {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 78vh;
   overflow: hidden;
   background: var(--harbor-deep);
 }
@@ -3097,7 +3096,6 @@ html.tx-active .page-transition {
     font-size: clamp(1.95rem, 8.6vw, 2.75rem);
   }
 
-  .motion-showcase,
   .craft-section,
   .process-grid-band,
   .founder-band,
