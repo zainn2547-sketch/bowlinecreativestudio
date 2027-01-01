@@ -42,6 +42,7 @@ html {
   scroll-behavior: smooth;
   background: var(--paper);
   color: var(--ink);
+  overflow-x: clip;
 }
 
 body {
@@ -417,6 +418,8 @@ button {
 /* Industry summary grid on home */
 .sectors-band {
   position: relative;
+  z-index: 1;
+  isolation: isolate;
   overflow-x: clip;
   background: var(--ice);
   padding: clamp(4.5rem, 8.5vw, 7rem) 0;
@@ -1719,9 +1722,11 @@ html.intro-complete .intro-hero-layer {
 }
 
 .site-footer {
+  position: relative;
+  z-index: 15;
   background: var(--harbor-deep);
   border-top: 1px solid var(--rule-dark);
-  padding: 2rem 0;
+  padding: 2rem 0 calc(2.25rem + env(safe-area-inset-bottom, 0px));
   color: var(--light-muted);
   font-size: 0.92rem;
 }
@@ -2342,6 +2347,8 @@ html.tx-active .page-transition {
 
 /* Compact Founder-Led Block */
 .founder-band {
+  position: relative;
+  z-index: 15;
   background: var(--white);
   padding: clamp(3.75rem, 7vw, 5.5rem) 0;
 }
