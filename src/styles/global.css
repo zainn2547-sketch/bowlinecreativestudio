@@ -200,10 +200,13 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.7rem 2.25rem;
+  padding: calc(0.7rem + env(safe-area-inset-top, 0px)) 2.25rem 0.7rem;
   background: rgba(245, 247, 249, 0.94);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(0, 49, 85, 0.12);
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
   transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
 }
 
@@ -3117,6 +3120,10 @@ html.tx-active .page-transition {
     gap: 0.75rem;
   }
 
+  .craft-footer {
+    justify-content: flex-start;
+  }
+
   .industry-label--desktop {
     display: none;
   }
@@ -3244,7 +3251,7 @@ html.tx-active .page-transition {
   }
 
   .site-header {
-    padding: 0.5rem 1rem;
+    padding: calc(0.5rem + env(safe-area-inset-top, 0px)) 1rem 0.5rem;
   }
 
   .brand-logo {
